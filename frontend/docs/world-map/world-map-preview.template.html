@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>世界地图设计器 · 交互预览</title>
+<style>
+  :root {
+    --paper: #f5efe1;
+    --panel: #fffaf0;
+    --ink: #332a1d;
+    --muted: #7a6b54;
+    --line: #d8c8a6;
+    --gold: #b08328;
+    --accent: #2f6f79;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: var(--ink); background: #e9e0cd; }
+  header { height: 62px; padding: 0 20px; display: flex; align-items: center; gap: 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 19px; margin: 0; letter-spacing: 1px; }
+  header .sub { font-size: 12px; color: var(--muted); }
+  header .spacer { flex: 1; }
+  header button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+  header button:hover { border-color: var(--gold); }
+  .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr) 268px; height: calc(100vh - 62px); }
+  .panel { background: var(--panel); overflow: auto; padding: 14px; }
+  .left { border-right: 1px solid var(--line); }
+  .right { border-left: 1px solid var(--line); }
+  .panel h2 { font-size: 13px; margin: 14px 0 8px; color: var(--gold); letter-spacing: 1px; }
+  .panel h2:first-child { margin-top: 0; }
+  .hint { font-size: 11px; color: var(--muted); line-height: 1.6; margin: 4px 0 8px; }
+  .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  button.tool { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 6px 7px; border: 1px solid var(--line);
+    background: #fff; border-radius: 6px; cursor: pointer; font-size: 12px; color: var(--ink); text-align: left; }
+  button.tool:hover { border-color: var(--gold); }
+  button.tool.on { border-color: var(--gold); background: #fbf0d8; box-shadow: inset 0 0 0 1px var(--gold); }
+  button.tool small { display: block; font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .swatch { width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(0,0,0,.18); flex: 0 0 auto; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); flex: 0 0 auto; }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 12px; background: #f0e7d3;
+    border: 1px solid var(--line); font-size: 11px; cursor: pointer; }
+  .chip:hover { border-color: var(--gold); }
+  .center { display: flex; flex-direction: column; min-width: 0; background: #ded3bd; }
+  .toolbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 12px; }
+  .toolbar button { border: 1px solid var(--line); background: #fff; border-radius: 5px; padding: 4px 9px; cursor: pointer; color: var(--ink); }
+  .toolbar button:hover { border-color: var(--gold); }
+  .canvas-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #tooltip { position: absolute; pointer-events: none; padding: 5px 8px; font-size: 11px; line-height: 1.5;
+    background: rgba(255,250,240,.96); border: 1px solid var(--line); border-radius: 5px; display: none; white-space: nowrap; }
+  .statusbar { padding: 7px 12px; background: var(--panel); border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+  .statusbar b { color: var(--ink); }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .field select, .field input { width: 100%; padding: 6px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--ink); font-size: 12px; }
+  .tile-head { padding: 9px 10px; background: #f0e7d3; border-radius: 6px; margin-bottom: 10px; font-size: 12px; }
+  .stat-line { display: flex; justify-content: space-between; font-size: 11px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+  .note { font-size: 11px; color: var(--muted); line-height: 1.7; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>世界地图设计器</h1>
+  <span class="sub">盖亚世界 · 180 × 94 · 16,920 地块 · 交互预览原型</span>
+  <span class="spacer"></span>
+  <button id="fitBtn">适配视图</button>
+  <button id="resetBtn">重置为初始数据</button>
+</header>
+<div class="layout">
+  <aside class="panel left">
+    <h2>绘制模式</h2>
+    <div class="hint">选一个笔刷，然后在画布上拖动绘制。右键拖动或按住空格可平移。</div>
+    <div class="row">
+      <button class="tool on" data-mode="inspect">查看</button>
+      <button class="tool" data-mode="terrain">地形</button>
+      <button class="tool" data-mode="landform">地貌</button>
+      <button class="tool" data-mode="resource-add">加资源</button>
+      <button class="tool" data-mode="resource-remove">减资源</button>
+    </div>
+    <h2>地形（每格一种 · 必填）</h2>
+    <div class="tool-grid" id="terrainTools"></div>
+    <h2>地貌（每格至多一种）</h2>
+    <div class="hint" id="landformHint">随当前选中地块地形过滤；不兼容的地貌会被跳过。</div>
+    <div class="tool-grid" id="landformTools"></div>
+    <h2>资源（每格可多种）</h2>
+    <div class="hint">按钮下方小字为允许地形；不兼容的资源会被跳过。</div>
+    <div class="tool-grid" id="resourceTools"></div>
+    <h2>笔刷半径</h2>
+    <div class="row">
+      <button class="tool on" data-radius="1">1 格</button>
+      <button class="tool" data-radius="2">2 格</button>
+      <button class="tool" data-radius="3">3 格</button>
+    </div>
+    <h2>图例</h2>
+    <div class="hint">底色 = 地形；纹理 = 地貌；底部彩色圆点 = 资源。海洋近岸有礁石与环礁，山地有雪顶与石林。</div>
+  </aside>
+
+  <main class="center">
+    <div class="toolbar">
+      <span>缩放 <b id="zoomText">100%</b></span>
+      <button id="zoomOut">−</button>
+      <button id="zoomIn">+</button>
+      <span class="spacer" style="flex:1"></span>
+      <span>悬停：<b id="hoverText">—</b></span>
+    </div>
+    <div class="canvas-wrap" id="wrap">
+      <canvas id="cv"></canvas>
+      <div id="tooltip"></div>
+    </div>
+    <div class="statusbar" id="status">原型使用预生成数据；绘制仅在本地生效，停止绘制后模拟批量提交。</div>
+  </main>
+
+  <aside class="panel right">
+    <h2>地块详情</h2>
+    <div id="inspector"></div>
+    <h2>统计</h2>
+    <div id="stats"></div>
+    <div class="note">
+      实现要点：每格 = 1 地形 + 0/1 地貌 + 0..N 资源；前端预过滤 + 后端强制校验兼容矩阵。
+      真实版本用 Canvas 离屏缓存，笔刷只重绘局部，停止绘制后批量提交 ≤300 格。
+    </div>
+  </aside>
+</div>
+
+<script>/*__HEX_DATA__*/</script>
+<script>
+(function () {
+  'use strict';
+  const D = window.GAIA_HEX_DATA;
+  const B64 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const COLS = D.cols, ROWS = D.rows, N = COLS * ROWS;
+  const R = 8.2;
+  const W = Math.sqrt(3) * R * (COLS + 0.5);
+  const H = 1.5 * R * (ROWS - 1) + 2 * R;
+  const terrainCode = D.terrains.map(function (t) { return t.code; });
+  const landformCode = D.landforms.map(function (l) { return l.code; });
+  const resByCode = {};
+  D.resources.forEach(function (r) { resByCode[r.code] = r; });
+
+  const terrain = new Uint8Array(N);
+  const landform = new Int8Array(N);
+  const rmask = new Uint16Array(N);
+  for (let i = 0; i < N; i++) {
+    terrain[i] = B64.indexOf(D.terrain.charAt(i));
+    landform[i] = D.landform.charAt(i) === '-' ? -1 : B64.indexOf(D.landform.charAt(i));
+    let m = 0;
+    for (let k = 0; k < 3; k++) m |= B64.indexOf(D.resourceMask.charAt(i * 3 + k)) << (12 - 6 * k);
+    rmask[i] = m;
+  }
+  const initial = { terrain: terrain.slice(), landform: landform.slice(), rmask: rmask.slice() };
+
+  const off = document.createElement('canvas');
+  off.width = Math.ceil(W) + 2; off.height = Math.ceil(H) + 2;
+  const octx = off.getContext('2d');
+  const canvas = document.getElementById('cv');
+  const ctx = canvas.getContext('2d');
+  const wrap = document.getElementById('wrap');
+  const tooltip = document.getElementById('tooltip');
+  const status = document.getElementById('status');
+  const hoverText = document.getElementById('hoverText');
+  const zoomText = document.getElementById('zoomText');
+  const inspector = document.getElementById('inspector');
+
+  const view = { zoom: 1, tx: 0, ty: 0 };
+  let mode = 'inspect', brush = null, radius = 1;
+  let hover = null, selected = null, painting = false, panning = false;
+  let panStart = null, spaceDown = false;
+  const dirty = new Map();
+
+  function center(col, row) {
+    return [Math.sqrt(3) * R * (col + 0.5 * (row & 1)), 1.5 * R * row];
+  }
+  function corners(cx, cy) {
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (-90 + 60 * i) * Math.PI / 180;
+      pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]);
+    }
+    return pts;
+  }
+  function polygon(c, pts) {
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    c.closePath();
+  }
+  function resList(i) {
+    const out = [];
+    for (let k = 0; k < D.resources.length; k++) if (rmask[i] & (1 << k)) out.push(D.resources[k]);
+    return out;
+  }
+  function drawTile(c, col, row) {
+    const i = row * COLS + col;
+    const p = center(col, row);
+    const pts = corners(p[0], p[1]);
+    polygon(c, pts);
+    c.fillStyle = D.terrains[terrain[i]].color;
+    c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.72)';
+    c.lineWidth = 0.7; c.stroke();
+
+    const lf = landform[i] >= 0 ? landformCode[landform[i]] : null;
+    if (lf) drawLandform(c, p[0], p[1], lf);
+    const rs = resList(i);
+    for (let n = 0; n < rs.length; n++) {
+      const rx = p[0] + (n - (rs.length - 1) / 2) * 4.1;
+      const ry = p[1] + R * 0.53;
+      c.beginPath(); c.arc(rx, ry, 1.8, 0, Math.PI * 2);
+      c.fillStyle = rs[n].color; c.fill();
+      c.strokeStyle = '#fffaf0'; c.lineWidth = 0.6; c.stroke();
+    }
+  }
+  function drawLandform(c, x, y, lf) {
+    c.lineWidth = 1.4;
+    if (lf === 'FOREST') {
+      c.fillStyle = '#3f6b3b';
+      [[-3,-1],[2,-2],[-1,3]].forEach(function (d) {
+        polygon(c, [[x+d[0],y+d[1]-3],[x+d[0]-2.4,y+d[1]+2],[x+d[0]+2.4,y+d[1]+2]]); c.fill();
+      });
+    } else if (lf === 'RAINFOREST') {
+      c.fillStyle = '#2f6135';
+      [[-4,-2],[0,-3],[4,-1],[-2,3],[3,3]].forEach(function (d) {
+        c.beginPath(); c.arc(x+d[0], y+d[1], 2.1, 0, Math.PI*2); c.fill();
+      });
+    } else if (lf === 'GRASSLAND') {
+      c.strokeStyle = '#7f9a4e';
+      [-3,1,4].forEach(function (d) { c.beginPath(); c.moveTo(x+d,y-2); c.lineTo(x+d-1,y+3); c.stroke(); });
+    } else if (lf === 'WOODLAND') {
+      c.fillStyle = '#5b7f45';
+      [[-3,0],[3,1]].forEach(function (d) { c.beginPath(); c.arc(x+d[0],y+d[1],2.1,0,Math.PI*2); c.fill(); });
+    } else if (lf === 'STONE_FOREST') {
+      c.strokeStyle = '#72685d'; c.lineWidth = 2;
+      [-4,0,4].forEach(function (d) { c.beginPath(); c.moveTo(x+d,y+3); c.lineTo(x+d+1,y-4); c.stroke(); });
+    } else if (lf === 'SNOWCAP') {
+      c.fillStyle = '#f6f8f8';
+      polygon(c, [[x-R*.7,y-R*.2],[x,y-R*.8],[x+R*.7,y-R*.2],[x,y+R*.1]]); c.fill();
+    } else if (lf === 'GLACIER') {
+      c.strokeStyle = '#c5dfe8'; c.lineWidth = 2;
+      [-4,0,4].forEach(function (d) { c.beginPath(); c.moveTo(x+d-2,y+3); c.lineTo(x+d+2,y-3); c.stroke(); });
+    } else if (lf === 'CRATER') {
+      c.strokeStyle = '#5c3b33'; c.lineWidth = 2;
+      c.beginPath(); c.ellipse(x,y,4.2,3.1,0,0,Math.PI*2); c.stroke();
+      c.fillStyle = '#d7793f'; c.beginPath(); c.ellipse(x,y,1.5,1,0,0,Math.PI*2); c.fill();
+    } else if (lf === 'LAVA_FIELD') {
+      c.fillStyle = '#e17a36';
+      [[-3,-1],[2,2],[1,-3]].forEach(function (d) { c.beginPath(); c.arc(x+d[0],y+d[1],1.6,0,Math.PI*2); c.fill(); });
+    } else if (lf === 'ASH_FIELD') {
+      c.fillStyle = '#6e6763';
+      [[-3,0],[1,-2],[4,2]].forEach(function (d) { c.fillRect(x+d[0],y+d[1],1.5,1.5); });
+    } else if (lf === 'REED') {
+      c.strokeStyle = '#6d8a48';
+      [-3,0,3].forEach(function (d) { c.beginPath(); c.moveTo(x+d,y+3); c.lineTo(x+d+1,y-3); c.stroke(); });
+    } else if (lf === 'RAPIDS') {
+      c.strokeStyle = '#eef6fa'; c.beginPath();
+      c.moveTo(x-4,y-1); c.lineTo(x-1,y+1); c.lineTo(x+2,y-1); c.lineTo(x+4,y+1); c.stroke();
+    } else if (lf === 'REEF') {
+      c.strokeStyle = '#4ea5b3'; c.lineWidth = 2;
+      c.beginPath(); c.arc(x,y,4.4,3.5,5.9); c.stroke();
+    } else if (lf === 'ATOLL') {
+      c.strokeStyle = '#e9dfb4'; c.lineWidth = 2;
+      c.beginPath(); c.ellipse(x,y,5,4,0,0,Math.PI*2); c.stroke();
+      c.fillStyle = '#79c2ce'; c.beginPath(); c.ellipse(x,y,2,1.5,0,0,Math.PI*2); c.fill();
+    } else if (lf === 'WETLAND') {
+      c.fillStyle = '#7fa08c';
+      [[-4,1],[2,-2],[4,3]].forEach(function (d) {
+        c.beginPath(); c.ellipse(x+d[0],y+d[1],2,1.5,0,0,Math.PI*2); c.fill();
+      });
+    }
+  }
+  function redrawAll() {
+    octx.fillStyle = '#e8dec9'; octx.fillRect(0, 0, off.width, off.height);
+    for (let row = 0; row < ROWS; row++) for (let col = 0; col < COLS; col++) drawTile(octx, col, row);
+    render();
+  }
+  function repaint(cells) {
+    let minC = COLS, maxC = 0, minR = ROWS, maxR = 0;
+    cells.forEach(function (cell) {
+      minC = Math.min(minC, cell[0]); maxC = Math.max(maxC, cell[0]);
+      minR = Math.min(minR, cell[1]); maxR = Math.max(maxR, cell[1]);
+    });
+    const a = center(minC, minR), b = center(maxC, maxR);
+    const x0 = Math.max(0, a[0] - R * 1.5), x1 = Math.min(off.width, b[0] + R * 1.5);
+    const y0 = Math.max(0, a[1] - R * 1.5), y1 = Math.min(off.height, b[1] + R * 1.5);
+    octx.clearRect(x0, y0, x1 - x0, y1 - y0);
+    octx.fillStyle = '#e8dec9'; octx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    for (let row = Math.max(0, minR - 1); row <= Math.min(ROWS - 1, maxR + 1); row++) {
+      for (let col = Math.max(0, minC - 1); col <= Math.min(COLS - 1, maxC + 1); col++) {
+        const p = center(col, row);
+        if (p[0] + R < x0 || p[0] - R > x1 || p[1] + R < y0 || p[1] - R > y1) continue;
+        drawTile(octx, col, row);
+      }
+    }
+    render();
+  }
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.round(wrap.clientWidth * dpr));
+    canvas.height = Math.max(1, Math.round(wrap.clientHeight * dpr));
+    render();
+  }
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.width / dpr, h = canvas.height / dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#ded3bd'; ctx.fillRect(0, 0, w, h);
+    ctx.setTransform(dpr * view.zoom, 0, 0, dpr * view.zoom, dpr * view.tx, dpr * view.ty);
+    ctx.drawImage(off, 0, 0);
+    const mark = function (cell, color, width) {
+      if (!cell) return;
+      const p = center(cell[0], cell[1]);
+      polygon(ctx, corners(p[0], p[1]));
+      ctx.strokeStyle = color; ctx.lineWidth = width / view.zoom; ctx.stroke();
+    };
+    mark(selected, '#b08328', 2.4);
+    mark(hover, '#2f6f79', 2);
+    zoomText.textContent = Math.round(view.zoom * 100) + '%';
+  }
+  function fit() {
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    view.zoom = Math.min((w - 24) / W, (h - 24) / H);
+    view.tx = (w - W * view.zoom) / 2;
+    view.ty = (h - H * view.zoom) / 2;
+    render();
+  }
+  function zoomAt(sx, sy, factor) {
+    const wx = (sx - view.tx) / view.zoom, wy = (sy - view.ty) / view.zoom;
+    view.zoom = Math.min(4, Math.max(0.12, view.zoom * factor));
+    view.tx = sx - wx * view.zoom; view.ty = sy - wy * view.zoom;
+    render();
+  }
+  function pointerWorld(e) {
+    const r = canvas.getBoundingClientRect();
+    const sx = e.clientX - r.left, sy = e.clientY - r.top;
+    return { sx: sx, sy: sy, x: (sx - view.tx) / view.zoom, y: (sy - view.ty) / view.zoom };
+  }
+  function pick(x, y) {
+    const q = (Math.sqrt(3) / 3 * x - y / 3) / R;
+    const r = (2 / 3 * y) / R;
+    let cx = q, cz = r, cy = -cx - cz;
+    let rx = Math.round(cx), ry = Math.round(cy), rz = Math.round(cz);
+    const dx = Math.abs(rx - cx), dy = Math.abs(ry - cy), dz = Math.abs(rz - cz);
+    if (dx > dy && dx > dz) rx = -ry - rz;
+    else if (dy > dz) ry = -rx - rz;
+    else rz = -rx - ry;
+    const row = rz;
+    const col = rx + (row - (row & 1)) / 2;
+    return (col >= 0 && col < COLS && row >= 0 && row < ROWS) ? [col, row] : null;
+  }
+  function axialOf(cell) {
+    return [cell[0] - (cell[1] - (cell[1] & 1)) / 2, cell[1]];
+  }
+  function hexDist(a, b) {
+    const p = axialOf(a), q = axialOf(b);
+    const dq = p[0] - q[0], dr = p[1] - q[1];
+    return (Math.abs(dq) + Math.abs(dr) + Math.abs(dq + dr)) / 2;
+  }
+  function brushCells(cell) {
+    const out = [];
+    for (let row = Math.max(0, cell[1] - radius - 1); row <= Math.min(ROWS - 1, cell[1] + radius + 1); row++) {
+      for (let col = Math.max(0, cell[0] - radius * 2 - 1); col <= Math.min(COLS - 1, cell[0] + radius * 2 + 1); col++) {
+        if (hexDist([col, row], cell) <= radius - 1) out.push([col, row]);
+      }
+    }
+    return out;
+  }
+  function markDirty(i) { dirty.set(i, true); }
+  function applyBrush(cell) {
+    if (mode === 'inspect') { selected = cell; updateInspector(); render(); return; }
+    if (!brush) { status.textContent = '请先在左侧选择一个具体选项作为笔刷。'; return; }
+    const cells = brushCells(cell);
+    let changed = 0, skipped = 0;
+    const touched = [];
+    cells.forEach(function (c) {
+      const i = c[1] * COLS + c[0];
+      const tcode = terrainCode[terrain[i]];
+      if (mode === 'terrain') {
+        terrain[i] = terrainCode.indexOf(brush);
+        const lf = landform[i] >= 0 ? landformCode[landform[i]] : null;
+        if (lf && D.landforms[landform[i]].allowed.indexOf(brush) < 0) landform[i] = -1;
+        D.resources.forEach(function (res, k) {
+          if (rmask[i] & (1 << k)) {
+            if (res.allowed.indexOf(brush) < 0) rmask[i] &= ~(1 << k);
+          }
+        });
+        changed++;
+      } else if (mode === 'landform') {
+        const item = D.landforms[landformCode.indexOf(brush)];
+        if (item.allowed.indexOf(tcode) < 0) { skipped++; return; }
+        landform[i] = landform[i] === landformCode.indexOf(brush) ? -1 : landformCode.indexOf(brush);
+        changed++;
+      } else if (mode === 'resource-add') {
+        const k = D.resources.findIndex(function (r) { return r.code === brush; });
+        if (resByCode[brush].allowed.indexOf(tcode) < 0) { skipped++; return; }
+        rmask[i] |= (1 << k); changed++;
+      } else if (mode === 'resource-remove') {
+        const k = D.resources.findIndex(function (r) { return r.code === brush; });
+        rmask[i] &= ~(1 << k); changed++;
+      }
+      markDirty(i); touched.push(c);
+    });
+    repaint(touched);
+    selected = cell; updateInspector();
+    status.innerHTML = '本次改动 <b>' + changed + '</b> 格' + (skipped ? '，因地形不匹配跳过 <b>' + skipped + '</b> 格' : '') +
+      ' · 缓冲 <b>' + dirty.size + '</b> 格待批量提交。';
+  }
+  function flush() {
+    if (!dirty.size) return;
+    const n = dirty.size;
+    dirty.clear();
+    status.innerHTML = '已模拟批量提交 <b>' + n + '</b> 个地块（真实实现为 PUT /tiles/batch，单次 ≤300 格）。';
+    updateStats();
+  }
+  function label(i) {
+    const t = D.terrains[terrain[i]].label;
+    const lf = landform[i] >= 0 ? D.landforms[landform[i]].label : '无地貌';
+    const rs = resList(i).map(function (r) { return r.label; }).join('、') || '无';
+    return t + ' · ' + lf + ' · 资源：' + rs;
+  }
+  function updateInspector() {
+    if (!selected) {
+      inspector.innerHTML = '<div class="hint">点击任意地块查看详情；在左侧选笔刷后拖动可批量绘制。</div>';
+      return;
+    }
+    const c = selected, i = c[1] * COLS + c[0];
+    const tcode = terrainCode[terrain[i]];
+    const lfOptions = D.landforms.filter(function (l) { return l.allowed.indexOf(tcode) >= 0; });
+    const resOptions = D.resources.filter(function (r) { return r.allowed.indexOf(tcode) >= 0; });
+    const chips = resList(i).map(function (r) {
+      return '<span class="chip" data-remove="' + r.code + '">' + r.label + ' ×</span>';
+    }).join('');
+    inspector.innerHTML =
+      '<div class="tile-head">地块 <b>(' + c[0] + ', ' + c[1] + ')</b><br>轴坐标 q=' +
+      (c[0] - (c[1] - (c[1] & 1)) / 2) + ', r=' + c[1] + '</div>' +
+      '<div class="field"><label>地形</label><select id="selTerrain">' +
+      D.terrains.map(function (t) { return '<option value="' + t.code + '"' + (t.code === tcode ? ' selected' : '') + '>' + t.label + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="field"><label>地貌（按地形过滤）</label><select id="selLandform"><option value="">无</option>' +
+      lfOptions.map(function (l) { return '<option value="' + l.code + '"' + (landform[i] === landformCode.indexOf(l.code) ? ' selected' : '') + '>' + l.label + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="field"><label>资源（点击芯片移除）</label><div class="row">' + (chips || '<span class="hint">无资源</span>') + '</div></div>' +
+      '<div class="field"><label>可添加资源（按地形过滤）</label><div class="row">' +
+      resOptions.map(function (r) { return '<span class="chip" data-add="' + r.code + '">+ ' + r.label + '</span>'; }).join('') +
+      '</div></div>';
+    document.getElementById('selTerrain').onchange = function (e) { brush = e.target.value; mode = 'terrain'; applyBrush(c); flush(); };
+    document.getElementById('selLandform').onchange = function (e) {
+      landform[i] = e.target.value ? landformCode.indexOf(e.target.value) : -1;
+      markDirty(i); repaint([c]); updateInspector(); flush();
+    };
+    inspector.querySelectorAll('[data-add]').forEach(function (el) {
+      el.onclick = function () {
+        const k = D.resources.findIndex(function (r) { return r.code === el.dataset.add; });
+        rmask[i] |= (1 << k); markDirty(i); repaint([c]); updateInspector(); flush();
+      };
+    });
+    inspector.querySelectorAll('[data-remove]').forEach(function (el) {
+      el.onclick = function () {
+        const k = D.resources.findIndex(function (r) { return r.code === el.dataset.remove; });
+        rmask[i] &= ~(1 << k); markDirty(i); repaint([c]); updateInspector(); flush();
+      };
+    });
+  }
+  function updateStats() {
+    const counts = {};
+    D.terrains.forEach(function (t) { counts[t.code] = 0; });
+    let resCount = 0, lfCount = 0;
+    for (let i = 0; i < N; i++) {
+      counts[terrainCode[terrain[i]]]++;
+      if (landform[i] >= 0) lfCount++;
+      for (let k = 0; k < D.resources.length; k++) if (rmask[i] & (1 << k)) resCount++;
+    }
+    const rows = D.terrains.slice().sort(function (a, b) { return counts[b.code] - counts[a.code]; }).slice(0, 6);
+    document.getElementById('stats').innerHTML = rows.map(function (t) {
+      return '<div class="stat-line"><span><i class="swatch" style="display:inline-block;vertical-align:middle;margin-right:5px;background:' +
+        t.color + '"></i>' + t.label + '</span><b>' + counts[t.code] + '</b></div>';
+    }).join('') + '<div class="stat-line"><span>有地貌地块</span><b>' + lfCount + '</b></div>' +
+      '<div class="stat-line"><span>资源条目总数</span><b>' + resCount + '</b></div>';
+  }
+  function buildPalettes() {
+    document.getElementById('terrainTools').innerHTML = D.terrains.map(function (t) {
+      return '<button class="tool" data-mode="terrain" data-brush="' + t.code + '"><i class="swatch" style="background:' +
+        t.color + '"></i>' + t.label + '</button>';
+    }).join('');
+    document.getElementById('landformTools').innerHTML = D.landforms.map(function (l) {
+      const allow = l.allowed.map(function (c) {
+        const t = D.terrains.find(function (x) { return x.code === c; }); return t ? t.label : c;
+      }).join('/');
+      return '<button class="tool" data-mode="landform" data-brush="' + l.code + '">' + l.label +
+        '<small>' + allow + '</small></button>';
+    }).join('');
+    document.getElementById('resourceTools').innerHTML = D.resources.map(function (r) {
+      const allow = r.allowed.map(function (c) {
+        const t = D.terrains.find(function (x) { return x.code === c; }); return t ? t.label : c;
+      }).join('/');
+      return '<button class="tool" data-mode="resource-add" data-brush="' + r.code + '"><i class="dot" style="background:' +
+        r.color + '"></i>' + r.label + '<small>' + allow + '</small></button>';
+    }).join('');
+    document.querySelectorAll('[data-mode]').forEach(function (btn) {
+      btn.onclick = function () {
+        document.querySelectorAll('[data-mode]').forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on');
+        mode = btn.dataset.mode;
+        brush = btn.dataset.brush || null;
+        document.querySelectorAll('[data-radius]').forEach(function (b) { b.classList.remove('on'); });
+        document.querySelector('[data-radius="1"]').classList.add('on'); radius = 1;
+        status.textContent = mode === 'inspect' ? '查看模式：点击地块查看详情。' :
+          '当前笔刷：' + (brush || '未选择') + ' · 半径 1 格。';
+      };
+    });
+    document.querySelectorAll('[data-radius]').forEach(function (btn) {
+      btn.onclick = function () {
+        document.querySelectorAll('[data-radius]').forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on'); radius = Number(btn.dataset.radius);
+      };
+    });
+  }
+  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  canvas.addEventListener('pointerdown', function (e) {
+    canvas.setPointerCapture(e.pointerId);
+    const p = pointerWorld(e);
+    if (e.button === 2 || spaceDown) {
+      panning = true; panStart = { x: p.sx, y: p.sy, tx: view.tx, ty: view.ty };
+    } else if (e.button === 0) {
+      const cell = pick(p.x, p.y);
+      if (cell) { painting = true; applyBrush(cell); }
+    }
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    const p = pointerWorld(e);
+    if (panning) {
+      view.tx = panStart.tx + p.sx - panStart.x;
+      view.ty = panStart.ty + p.sy - panStart.y;
+      render(); return;
+    }
+    const cell = pick(p.x, p.y);
+    if (cell && (!hover || hover[0] !== cell[0] || hover[1] !== cell[1])) {
+      hover = cell;
+      const i = cell[1] * COLS + cell[0];
+      hoverText.textContent = '(' + cell[0] + ', ' + cell[1] + ') ' + label(i);
+      tooltip.style.display = 'block';
+      tooltip.textContent = '(' + cell[0] + ', ' + cell[1] + ') ' + label(i);
+      tooltip.style.left = Math.min(p.sx + 14, wrap.clientWidth - 300) + 'px';
+      tooltip.style.top = Math.max(4, p.sy - 34) + 'px';
+      render();
+    }
+    if (painting && cell) applyBrush(cell);
+  });
+  canvas.addEventListener('pointerup', function () {
+    painting = false; panning = false; flush();
+  });
+  canvas.addEventListener('pointerleave', function () {
+    tooltip.style.display = 'none'; hover = null; render();
+  });
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    const p = pointerWorld(e);
+    zoomAt(p.sx, p.sy, e.deltaY < 0 ? 1.12 : 1 / 1.12);
+  }, { passive: false });
+  document.addEventListener('keydown', function (e) { if (e.code === 'Space') spaceDown = true; });
+  document.addEventListener('keyup', function (e) { if (e.code === 'Space') spaceDown = false; });
+  document.getElementById('zoomIn').onclick = function () { zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 1.2); };
+  document.getElementById('zoomOut').onclick = function () { zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 1 / 1.2); };
+  document.getElementById('fitBtn').onclick = fit;
+  document.getElementById('resetBtn').onclick = function () {
+    terrain.set(initial.terrain); landform.set(initial.landform); rmask.set(initial.rmask);
+    dirty.clear(); selected = null; updateInspector(); redrawAll(); updateStats();
+    status.textContent = '已重置为预生成数据。';
+  };
+  window.addEventListener('resize', function () { resize(); });
+
+  buildPalettes();
+  resize();
+  redrawAll();
+  fit();
+  updateInspector();
+  updateStats();
+})();
+</script>
+</body>
+</html>

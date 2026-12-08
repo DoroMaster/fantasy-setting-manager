@@ -1,0 +1,2815 @@
+[
+ {
+  "seed": 12170,
+  "members": [
+   12170,
+   11991,
+   12171,
+   12350,
+   12351,
+   11992,
+   12172,
+   12352,
+   12529,
+   12530,
+   11993,
+   12173,
+   12353,
+   11812
+  ],
+  "level": "CITY_CLUSTER",
+  "province": 0,
+  "provinceName": "苍野行省",
+  "category": "河口",
+  "terrainCount": {
+   "PLAIN": 11,
+   "RIVER": 3
+  },
+  "resourceCount": {
+   "GOLD": 1,
+   "HORSE": 1
+  },
+  "score": 1.36,
+  "name": "临津城市群",
+  "color": "#a163b5",
+  "description": "苍野行省·城市群，以河口为核心，辖 14 地块；PLAIN 11, RIVER 3。物产：GOLD 1, HORSE 1。"
+ },
+ {
+  "seed": 13270,
+  "members": [
+   13270,
+   13090,
+   13091,
+   13269,
+   13271,
+   13450,
+   13451,
+   12909,
+   12910,
+   13089,
+   12729,
+   12730,
+   12908
+  ],
+  "level": "CITY_CLUSTER",
+  "province": 1,
+  "provinceName": "暮森行省",
+  "category": "森林",
+  "terrainCount": {
+   "PLAIN": 9,
+   "LAKE": 4
+  },
+  "resourceCount": {
+   "FISH": 2,
+   "COAL": 2,
+   "TIMBER": 1
+  },
+  "score": 1.42,
+  "name": "松涛城市群",
+  "color": "#a163b5",
+  "description": "暮森行省·城市群，以森林为核心，辖 13 地块；PLAIN 9, LAKE 4。物产：FISH 2, COAL 2。"
+ },
+ {
+  "seed": 4914,
+  "members": [
+   4914,
+   4734,
+   4735,
+   4913,
+   4915,
+   4736,
+   4916,
+   4737,
+   4917,
+   4738,
+   4918,
+   4553,
+   4554,
+   4733,
+   4912,
+   4732
+  ],
+  "level": "CITY_CLUSTER",
+  "province": 32,
+  "provinceName": "龙脊行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 14,
+   "LAKE": 2
+  },
+  "resourceCount": {
+   "SALT": 1,
+   "FISH": 1,
+   "HORSE": 1,
+   "COAL": 1,
+   "HERBS": 1
+  },
+  "score": 1.42,
+  "name": "沧澜城市群",
+  "color": "#a163b5",
+  "description": "龙脊行省·城市群，以海岸为核心，辖 16 地块；PLAIN 14, LAKE 2。物产：SALT 1, FISH 1。"
+ },
+ {
+  "seed": 14322,
+  "members": [
+   14322,
+   14143,
+   14323,
+   14502,
+   14503,
+   14682,
+   13962,
+   13963
+  ],
+  "level": "CITY",
+  "province": 2,
+  "provinceName": "翠林行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 8
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "HERBS": 1
+  },
+  "score": 1.42,
+  "name": "云澳城",
+  "color": "#cf6d4a",
+  "description": "翠林行省·城市，以海岸为核心，辖 8 地块；PLAIN 8。物产：COAL 1, HERBS 1。"
+ },
+ {
+  "seed": 8547,
+  "members": [
+   8547,
+   8367,
+   8368,
+   8548,
+   8186,
+   8187,
+   8369,
+   8549,
+   8008
+  ],
+  "level": "CITY",
+  "province": 3,
+  "provinceName": "林海行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 9
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "TIMBER": 2
+  },
+  "score": 1.46,
+  "name": "海隅城",
+  "color": "#cf6d4a",
+  "description": "林海行省·城市，以海岸为核心，辖 9 地块；PLAIN 9。物产：TIMBER 2, COAL 1。"
+ },
+ {
+  "seed": 8034,
+  "members": [
+   8034,
+   7853,
+   7854,
+   8033,
+   7852,
+   8032,
+   8212
+  ],
+  "level": "CITY",
+  "province": 4,
+  "provinceName": "金穗行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 6,
+   "LAKE": 1
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "沧溟城",
+  "color": "#cf6d4a",
+  "description": "金穗行省·城市，以海岸为核心，辖 7 地块；PLAIN 6, LAKE 1。"
+ },
+ {
+  "seed": 13530,
+  "members": [
+   13530,
+   13350,
+   13351,
+   13529,
+   13531,
+   13710,
+   13711,
+   13170
+  ],
+  "level": "CITY",
+  "province": 38,
+  "provinceName": "天柱行省",
+  "category": "山地",
+  "terrainCount": {
+   "PLAIN": 5,
+   "RIVER": 3
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.42,
+  "name": "石门城",
+  "color": "#cf6d4a",
+  "description": "天柱行省·城市，以山地为核心，辖 8 地块；PLAIN 5, RIVER 3。物产：COAL 1。"
+ },
+ {
+  "seed": 13398,
+  "members": [
+   13398,
+   13217,
+   13218,
+   13397,
+   13577,
+   13576,
+   13757,
+   13758,
+   13038,
+   13039
+  ],
+  "level": "CITY",
+  "province": 5,
+  "provinceName": "幽林行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 9,
+   "LAKE": 1
+  },
+  "resourceCount": {
+   "COAL": 2,
+   "TIMBER": 3
+  },
+  "score": 1.42,
+  "name": "听涛城",
+  "color": "#cf6d4a",
+  "description": "幽林行省·城市，以海岸为核心，辖 10 地块；PLAIN 9, LAKE 1。物产：TIMBER 3, COAL 2。"
+ },
+ {
+  "seed": 4527,
+  "members": [
+   4527,
+   4347,
+   4348,
+   4528,
+   4708,
+   4349,
+   4529,
+   4709,
+   4350
+  ],
+  "level": "CITY",
+  "province": 33,
+  "provinceName": "东苍野行省",
+  "category": "河口",
+  "terrainCount": {
+   "PLAIN": 5,
+   "RIVER": 4
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "FISH": 1,
+   "HORSE": 2,
+   "HERBS": 1
+  },
+  "score": 1.46,
+  "name": "汇川城",
+  "color": "#cf6d4a",
+  "description": "东苍野行省·城市，以河口为核心，辖 9 地块；PLAIN 5, RIVER 4。物产：HORSE 2, COAL 1。"
+ },
+ {
+  "seed": 13868,
+  "members": [
+   13868,
+   13869,
+   14048,
+   14049,
+   13690,
+   13870,
+   14050,
+   13510,
+   13691,
+   13331
+  ],
+  "level": "CITY",
+  "province": 39,
+  "provinceName": "玄峰行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 10
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "HORSE": 1,
+   "TIMBER": 1
+  },
+  "score": 1.52,
+  "name": "望洋城",
+  "color": "#cf6d4a",
+  "description": "玄峰行省·城市，以海岸为核心，辖 10 地块；PLAIN 10。物产：COAL 1, HORSE 1。"
+ },
+ {
+  "seed": 932,
+  "members": [
+   932,
+   933,
+   1112,
+   1113,
+   1111,
+   1291,
+   1292,
+   1110,
+   1290
+  ],
+  "level": "CITY",
+  "province": 34,
+  "provinceName": "雪岭行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 9
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.46,
+  "name": "银湾城",
+  "color": "#cf6d4a",
+  "description": "雪岭行省·城市，以海岸为核心，辖 9 地块；PLAIN 9。物产：COAL 1。"
+ },
+ {
+  "seed": 6804,
+  "members": [
+   6804,
+   6624,
+   6625,
+   6803,
+   6805,
+   6984,
+   6985,
+   6444,
+   6445
+  ],
+  "level": "CITY",
+  "province": 6,
+  "provinceName": "广袤行省",
+  "category": "河口",
+  "terrainCount": {
+   "PLAIN": 5,
+   "RIVER": 4
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "FISH": 1
+  },
+  "score": 1.46,
+  "name": "三水城",
+  "color": "#cf6d4a",
+  "description": "广袤行省·城市，以河口为核心，辖 9 地块；PLAIN 5, RIVER 4。物产：COAL 1, FISH 1。"
+ },
+ {
+  "seed": 6251,
+  "members": [
+   6251,
+   6250,
+   6430,
+   6431,
+   6611,
+   6612,
+   6069,
+   6249
+  ],
+  "level": "CITY",
+  "province": 7,
+  "provinceName": "焰峰行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 8
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "HORSE": 2
+  },
+  "score": 1.46,
+  "name": "潮生城",
+  "color": "#cf6d4a",
+  "description": "焰峰行省·城市，以海岸为核心，辖 8 地块；PLAIN 8。物产：HORSE 2, COAL 1。"
+ },
+ {
+  "seed": 11181,
+  "members": [
+   11181,
+   11000,
+   11180,
+   11182,
+   11360,
+   11361,
+   11362,
+   11363
+  ],
+  "level": "CITY",
+  "province": 40,
+  "provinceName": "林麓行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 6,
+   "LAKE": 2
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "MANDRAKE": 2,
+   "FISH": 1
+  },
+  "score": 1.46,
+  "name": "远浦城",
+  "color": "#cf6d4a",
+  "description": "林麓行省·城市，以海岸为核心，辖 8 地块；PLAIN 6, LAKE 2。物产：MANDRAKE 2, COAL 1。"
+ },
+ {
+  "seed": 3727,
+  "members": [
+   3727,
+   3546,
+   3547,
+   3726,
+   3728,
+   3906,
+   3907,
+   3908,
+   4087,
+   4088
+  ],
+  "level": "CITY",
+  "province": 8,
+  "provinceName": "赤沙行省",
+  "category": "沙漠",
+  "terrainCount": {
+   "PLAIN": 6,
+   "RIVER": 4
+  },
+  "resourceCount": {
+   "FISH": 1,
+   "HORSE": 1
+  },
+  "score": 1.38,
+  "name": "沙海城",
+  "color": "#cf6d4a",
+  "description": "赤沙行省·城市，以沙漠为核心，辖 10 地块；PLAIN 6, RIVER 4。物产：FISH 1, HORSE 1。"
+ },
+ {
+  "seed": 11273,
+  "members": [
+   11273,
+   11092,
+   11093,
+   11272,
+   11274,
+   11452
+  ],
+  "level": "TOWN",
+  "province": 0,
+  "provinceName": "苍野行省",
+  "category": "河湖",
+  "terrainCount": {
+   "PLAIN": 3,
+   "HILL": 1,
+   "RIVER": 2
+  },
+  "resourceCount": {
+   "HORSE": 2
+  },
+  "score": 1.36,
+  "name": "清川镇",
+  "color": "#c99a4e",
+  "description": "苍野行省·乡镇，以河湖为核心，辖 6 地块；PLAIN 3, RIVER 2, HILL 1。物产：HORSE 2。"
+ },
+ {
+  "seed": 11115,
+  "members": [
+   11115,
+   10935,
+   10936,
+   11114,
+   11116
+  ],
+  "level": "TOWN",
+  "province": 1,
+  "provinceName": "暮森行省",
+  "category": "森林",
+  "terrainCount": {
+   "PLAIN": 3,
+   "RIVER": 2
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "FISH": 2,
+   "HORSE": 1
+  },
+  "score": 1.36,
+  "name": "幽篁镇",
+  "color": "#c99a4e",
+  "description": "暮森行省·乡镇，以森林为核心，辖 5 地块；PLAIN 3, RIVER 2。物产：FISH 2, COAL 1。"
+ },
+ {
+  "seed": 5099,
+  "members": [
+   5099,
+   4919,
+   5100,
+   4920,
+   5101,
+   4921
+  ],
+  "level": "TOWN",
+  "province": 32,
+  "provinceName": "龙脊行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 6
+  },
+  "resourceCount": {
+   "TIMBER": 2,
+   "MANDRAKE": 1
+  },
+  "score": 1.42,
+  "name": "云畴镇",
+  "color": "#c99a4e",
+  "description": "龙脊行省·乡镇，以海岸为核心，辖 6 地块；PLAIN 6。物产：TIMBER 2, MANDRAKE 1。"
+ },
+ {
+  "seed": 15949,
+  "members": [
+   15949,
+   15768,
+   15769,
+   15950,
+   15770,
+   15951
+  ],
+  "level": "TOWN",
+  "province": 2,
+  "provinceName": "翠林行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 6
+  },
+  "resourceCount": {
+   "HERBS": 1,
+   "COAL": 2
+  },
+  "score": 1.42,
+  "name": "庆丰镇",
+  "color": "#c99a4e",
+  "description": "翠林行省·乡镇，以海岸为核心，辖 6 地块；PLAIN 6。物产：COAL 2, HERBS 1。"
+ },
+ {
+  "seed": 6938,
+  "members": [
+   6938,
+   6937,
+   7117,
+   7118,
+   7298
+  ],
+  "level": "TOWN",
+  "province": 3,
+  "provinceName": "林海行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "HORSE": 1,
+   "TIMBER": 1
+  },
+  "score": 1.46,
+  "name": "碧港镇",
+  "color": "#c99a4e",
+  "description": "林海行省·乡镇，以海岸为核心，辖 5 地块；PLAIN 5。物产：COAL 1, HORSE 1。"
+ },
+ {
+  "seed": 6596,
+  "members": [
+   6596,
+   6597,
+   6775,
+   6776
+  ],
+  "level": "TOWN",
+  "province": 4,
+  "provinceName": "金穗行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 4
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "秋成镇",
+  "color": "#c99a4e",
+  "description": "金穗行省·乡镇，以海岸为核心，辖 4 地块；PLAIN 4。"
+ },
+ {
+  "seed": 12614,
+  "members": [
+   12614,
+   12434,
+   12615,
+   12794
+  ],
+  "level": "TOWN",
+  "province": 38,
+  "provinceName": "天柱行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 4
+  },
+  "resourceCount": {
+   "HORSE": 1
+  },
+  "score": 1.36,
+  "name": "芳甸镇",
+  "color": "#c99a4e",
+  "description": "天柱行省·乡镇，以海岸为核心，辖 4 地块；PLAIN 4。物产：HORSE 1。"
+ },
+ {
+  "seed": 13754,
+  "members": [
+   13754,
+   13573,
+   13574,
+   13753,
+   13755
+  ],
+  "level": "TOWN",
+  "province": 5,
+  "provinceName": "幽林行省",
+  "category": "矿产",
+  "terrainCount": {
+   "PLAIN": 5
+  },
+  "resourceCount": {
+   "HORSE": 1,
+   "COAL": 2,
+   "TIMBER": 1
+  },
+  "score": 1.16,
+  "name": "铁冶镇",
+  "color": "#c99a4e",
+  "description": "幽林行省·乡镇，以矿产为核心，辖 5 地块；PLAIN 5。物产：COAL 2, HORSE 1。"
+ },
+ {
+  "seed": 6876,
+  "members": [
+   6876,
+   6695,
+   6696,
+   6877,
+   6515
+  ],
+  "level": "TOWN",
+  "province": 33,
+  "provinceName": "东苍野行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5
+  },
+  "resourceCount": {
+   "HERBS": 1,
+   "COAL": 1,
+   "HORSE": 1
+  },
+  "score": 1.46,
+  "name": "青篱镇",
+  "color": "#c99a4e",
+  "description": "东苍野行省·乡镇，以海岸为核心，辖 5 地块；PLAIN 5。物产：HERBS 1, COAL 1。"
+ },
+ {
+  "seed": 15845,
+  "members": [
+   15845,
+   15664,
+   15665,
+   15844,
+   15846,
+   16024
+  ],
+  "level": "TOWN",
+  "province": 39,
+  "provinceName": "玄峰行省",
+  "category": "山地",
+  "terrainCount": {
+   "PLAIN": 3,
+   "RIVER": 3
+  },
+  "resourceCount": {},
+  "score": 1.42,
+  "name": "龙脊镇",
+  "color": "#c99a4e",
+  "description": "玄峰行省·乡镇，以山地为核心，辖 6 地块；PLAIN 3, RIVER 3。"
+ },
+ {
+  "seed": 2909,
+  "members": [
+   2909,
+   2728,
+   2729,
+   2908
+  ],
+  "level": "TOWN",
+  "province": 34,
+  "provinceName": "雪岭行省",
+  "category": "矿产",
+  "terrainCount": {
+   "PLAIN": 4
+  },
+  "resourceCount": {
+   "HERBS": 1,
+   "COAL": 1
+  },
+  "score": 1.1,
+  "name": "金窝镇",
+  "color": "#c99a4e",
+  "description": "雪岭行省·乡镇，以矿产为核心，辖 4 地块；PLAIN 4。物产：HERBS 1, COAL 1。"
+ },
+ {
+  "seed": 5183,
+  "members": [
+   5183,
+   5002,
+   5182,
+   5362,
+   4822,
+   4823
+  ],
+  "level": "TOWN",
+  "province": 6,
+  "provinceName": "广袤行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 6
+  },
+  "resourceCount": {
+   "MANDRAKE": 1,
+   "HORSE": 1
+  },
+  "score": 1.36,
+  "name": "禾川镇",
+  "color": "#c99a4e",
+  "description": "广袤行省·乡镇，以海岸为核心，辖 6 地块；PLAIN 6。物产：MANDRAKE 1, HORSE 1。"
+ },
+ {
+  "seed": 6615,
+  "members": [
+   6615,
+   6614,
+   6616,
+   6794,
+   6795
+  ],
+  "level": "TOWN",
+  "province": 7,
+  "provinceName": "焰峰行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5
+  },
+  "resourceCount": {
+   "HORSE": 1,
+   "TIMBER": 1
+  },
+  "score": 1.26,
+  "name": "东青篱镇",
+  "color": "#c99a4e",
+  "description": "焰峰行省·乡镇，以海岸为核心，辖 5 地块；PLAIN 5。物产：HORSE 1, TIMBER 1。"
+ },
+ {
+  "seed": 14259,
+  "members": [
+   14259,
+   14079,
+   14080,
+   14260,
+   14081
+  ],
+  "level": "TOWN",
+  "province": 40,
+  "provinceName": "林麓行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "TIMBER": 1,
+   "HERBS": 1
+  },
+  "score": 1.46,
+  "name": "金穗镇",
+  "color": "#c99a4e",
+  "description": "林麓行省·乡镇，以海岸为核心，辖 5 地块；PLAIN 5。物产：COAL 1, TIMBER 1。"
+ },
+ {
+  "seed": 5356,
+  "members": [
+   5356,
+   5176,
+   5177,
+   5357,
+   4995,
+   4996
+  ],
+  "level": "TOWN",
+  "province": 8,
+  "provinceName": "赤沙行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5,
+   "DESERT": 1
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "HORSE": 1,
+   "MANDRAKE": 1,
+   "TIMBER": 1
+  },
+  "score": 1.46,
+  "name": "丰谷镇",
+  "color": "#c99a4e",
+  "description": "赤沙行省·乡镇，以海岸为核心，辖 6 地块；PLAIN 5, DESERT 1。物产：COAL 1, HORSE 1。"
+ },
+ {
+  "seed": 10501,
+  "members": [
+   10501,
+   10502,
+   10681,
+   10682,
+   10861,
+   10862
+  ],
+  "level": "TOWN",
+  "province": 9,
+  "provinceName": "青莽行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5,
+   "LAKE": 1
+  },
+  "resourceCount": {
+   "COAL": 2,
+   "TIMBER": 2
+  },
+  "score": 1.52,
+  "name": "星澳镇",
+  "color": "#c99a4e",
+  "description": "青莽行省·乡镇，以海岸为核心，辖 6 地块；PLAIN 5, LAKE 1。物产：COAL 2, TIMBER 2。"
+ },
+ {
+  "seed": 7179,
+  "members": [
+   7179,
+   7359,
+   7360,
+   7539,
+   7719
+  ],
+  "level": "TOWN",
+  "province": 10,
+  "provinceName": "云原行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "嘉禾镇",
+  "color": "#c99a4e",
+  "description": "云原行省·乡镇，以海岸为核心，辖 5 地块；PLAIN 5。"
+ },
+ {
+  "seed": 4941,
+  "members": [
+   4941,
+   4762,
+   4942,
+   5122
+  ],
+  "level": "TOWN",
+  "province": 43,
+  "provinceName": "森罗行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 4
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "TIMBER": 1
+  },
+  "score": 1.52,
+  "name": "潮涌镇",
+  "color": "#c99a4e",
+  "description": "森罗行省·乡镇，以海岸为核心，辖 4 地块；PLAIN 4。物产：COAL 1, TIMBER 1。"
+ },
+ {
+  "seed": 10234,
+  "members": [
+   10234,
+   10053,
+   10054,
+   10233,
+   9874
+  ],
+  "level": "TOWN",
+  "province": 11,
+  "provinceName": "青芜行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5
+  },
+  "resourceCount": {
+   "HERBS": 1,
+   "COAL": 1
+  },
+  "score": 1.36,
+  "name": "平畴镇",
+  "color": "#c99a4e",
+  "description": "青芜行省·乡镇，以海岸为核心，辖 5 地块；PLAIN 5。物产：HERBS 1, COAL 1。"
+ },
+ {
+  "seed": 15896,
+  "members": [
+   15896,
+   15715,
+   15716,
+   15895
+  ],
+  "level": "TOWN",
+  "province": 12,
+  "provinceName": "丰饶行省",
+  "category": "河口",
+  "terrainCount": {
+   "PLAIN": 2,
+   "LAKE": 2
+  },
+  "resourceCount": {
+   "MANDRAKE": 1,
+   "COAL": 1
+  },
+  "score": 1.46,
+  "name": "渡云镇",
+  "color": "#c99a4e",
+  "description": "丰饶行省·乡镇，以河口为核心，辖 4 地块；PLAIN 2, LAKE 2。物产：MANDRAKE 1, COAL 1。"
+ },
+ {
+  "seed": 2480,
+  "members": [
+   2480,
+   2481,
+   2660,
+   2661
+  ],
+  "level": "TOWN",
+  "province": 13,
+  "provinceName": "长野行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 4
+  },
+  "resourceCount": {
+   "COAL": 2
+  },
+  "score": 1.46,
+  "name": "长野镇",
+  "color": "#c99a4e",
+  "description": "长野行省·乡镇，以海岸为核心，辖 4 地块；PLAIN 4。物产：COAL 2。"
+ },
+ {
+  "seed": 11157,
+  "members": [
+   11157,
+   10977,
+   10978,
+   11156,
+   11158
+  ],
+  "level": "TOWN",
+  "province": 14,
+  "provinceName": "铜丘行省",
+  "category": "山地",
+  "terrainCount": {
+   "PLAIN": 3,
+   "HILL": 1,
+   "RIVER": 1
+  },
+  "resourceCount": {},
+  "score": 1.38,
+  "name": "断岳镇",
+  "color": "#c99a4e",
+  "description": "铜丘行省·乡镇，以山地为核心，辖 5 地块；PLAIN 3, HILL 1, RIVER 1。"
+ },
+ {
+  "seed": 9613,
+  "members": [
+   9613,
+   9793,
+   9794,
+   9972,
+   9973
+  ],
+  "level": "TOWN",
+  "province": 15,
+  "provinceName": "深樾行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5
+  },
+  "resourceCount": {
+   "HORSE": 1,
+   "COAL": 1,
+   "HERBS": 1,
+   "TIMBER": 1
+  },
+  "score": 1.46,
+  "name": "沃田镇",
+  "color": "#c99a4e",
+  "description": "深樾行省·乡镇，以海岸为核心，辖 5 地块；PLAIN 5。物产：HORSE 1, COAL 1。"
+ },
+ {
+  "seed": 10214,
+  "members": [
+   10214,
+   10033,
+   10034,
+   10213
+  ],
+  "level": "TOWN",
+  "province": 16,
+  "provinceName": "铁峰行省",
+  "category": "山地",
+  "terrainCount": {
+   "PLAIN": 2,
+   "RIVER": 2
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.46,
+  "name": "云巅镇",
+  "color": "#c99a4e",
+  "description": "铁峰行省·乡镇，以山地为核心，辖 4 地块；PLAIN 2, RIVER 2。物产：COAL 1。"
+ },
+ {
+  "seed": 3169,
+  "members": [
+   3169,
+   3170,
+   3349,
+   3350,
+   3348
+  ],
+  "level": "TOWN",
+  "province": 17,
+  "provinceName": "暮野行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "TIMBER": 1
+  },
+  "score": 1.52,
+  "name": "海晏镇",
+  "color": "#c99a4e",
+  "description": "暮野行省·乡镇，以海岸为核心，辖 5 地块；PLAIN 5。物产：COAL 1, TIMBER 1。"
+ },
+ {
+  "seed": 13626,
+  "members": [
+   13626,
+   13446,
+   13447,
+   13625,
+   13627,
+   13806
+  ],
+  "level": "TOWN",
+  "province": 18,
+  "provinceName": "长河行省",
+  "category": "河湖",
+  "terrainCount": {
+   "PLAIN": 4,
+   "LAKE": 2
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "FISH": 1,
+   "SALT": 1
+  },
+  "score": 1.42,
+  "name": "镜湖镇",
+  "color": "#c99a4e",
+  "description": "长河行省·乡镇，以河湖为核心，辖 6 地块；PLAIN 4, LAKE 2。物产：COAL 1, FISH 1。"
+ },
+ {
+  "seed": 13051,
+  "members": [
+   13051,
+   13050,
+   13230,
+   13231,
+   13232
+  ],
+  "level": "TOWN",
+  "province": 19,
+  "provinceName": "翠微行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "TIMBER": 2,
+   "HORSE": 2,
+   "HERBS": 1
+  },
+  "score": 1.52,
+  "name": "澜沧镇",
+  "color": "#c99a4e",
+  "description": "翠微行省·乡镇，以海岸为核心，辖 5 地块；PLAIN 5。物产：TIMBER 2, HORSE 2。"
+ },
+ {
+  "seed": 16099,
+  "members": [
+   16099,
+   15919,
+   15920,
+   16100,
+   15921
+  ],
+  "level": "TOWN",
+  "province": 20,
+  "provinceName": "青岚行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 5
+  },
+  "resourceCount": {
+   "MANDRAKE": 1,
+   "COAL": 1
+  },
+  "score": 1.42,
+  "name": "安平镇",
+  "color": "#c99a4e",
+  "description": "青岚行省·乡镇，以海岸为核心，辖 5 地块；PLAIN 5。物产：MANDRAKE 1, COAL 1。"
+ },
+ {
+  "seed": 3542,
+  "members": [
+   3542,
+   3362,
+   3363,
+   3541
+  ],
+  "level": "TOWN",
+  "province": 21,
+  "provinceName": "焦土行省",
+  "category": "火山",
+  "terrainCount": {
+   "PLAIN": 3,
+   "RIVER": 1
+  },
+  "resourceCount": {
+   "HERBS": 1,
+   "COAL": 1
+  },
+  "score": 1.38,
+  "name": "赤炎镇",
+  "color": "#c99a4e",
+  "description": "焦土行省·乡镇，以火山为核心，辖 4 地块；PLAIN 3, RIVER 1。物产：HERBS 1, COAL 1。"
+ },
+ {
+  "seed": 779,
+  "members": [
+   779,
+   778,
+   958,
+   957,
+   1138,
+   1137
+  ],
+  "level": "TOWN",
+  "province": 35,
+  "provinceName": "冰冠行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 6
+  },
+  "resourceCount": {
+   "MANDRAKE": 1,
+   "COAL": 2,
+   "HORSE": 2
+  },
+  "score": 1.36,
+  "name": "锦田镇",
+  "color": "#c99a4e",
+  "description": "冰冠行省·乡镇，以海岸为核心，辖 6 地块；PLAIN 6。物产：COAL 2, HORSE 2。"
+ },
+ {
+  "seed": 11080,
+  "members": [
+   11080,
+   10900
+  ],
+  "level": "VILLAGE",
+  "province": 0,
+  "provinceName": "苍野行省",
+  "category": "河湖",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.36,
+  "name": "泓碧村",
+  "color": "#a8875c",
+  "description": "苍野行省·村庄，以河湖为核心，辖 2 地块；PLAIN 2。物产：COAL 1。"
+ },
+ {
+  "seed": 10753,
+  "members": [
+   10753,
+   10573
+  ],
+  "level": "VILLAGE",
+  "province": 1,
+  "provinceName": "暮森行省",
+  "category": "森林",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.32,
+  "name": "翠林村",
+  "color": "#a8875c",
+  "description": "暮森行省·村庄，以森林为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 4742,
+  "members": [
+   4742,
+   4741,
+   4560
+  ],
+  "level": "VILLAGE",
+  "province": 32,
+  "provinceName": "龙脊行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "HERBS": 2,
+   "TIMBER": 1
+  },
+  "score": 1.42,
+  "name": "芳甸村",
+  "color": "#a8875c",
+  "description": "龙脊行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：HERBS 2, TIMBER 1。"
+ },
+ {
+  "seed": 13795,
+  "members": [
+   13795,
+   13796,
+   13974
+  ],
+  "level": "VILLAGE",
+  "province": 2,
+  "provinceName": "翠林行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "西秋成村",
+  "color": "#a8875c",
+  "description": "翠林行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。"
+ },
+ {
+  "seed": 11253,
+  "members": [
+   11253,
+   11072
+  ],
+  "level": "VILLAGE",
+  "province": 3,
+  "provinceName": "林海行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "TIMBER": 1,
+   "MANDRAKE": 1
+  },
+  "score": 1.42,
+  "name": "禾川村",
+  "color": "#a8875c",
+  "description": "林海行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：TIMBER 1, MANDRAKE 1。"
+ },
+ {
+  "seed": 8210,
+  "members": [
+   8210,
+   8030,
+   8031
+  ],
+  "level": "VILLAGE",
+  "province": 4,
+  "provinceName": "金穗行省",
+  "category": "河湖",
+  "terrainCount": {
+   "PLAIN": 2,
+   "LAKE": 1
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.36,
+  "name": "曲泽村",
+  "color": "#a8875c",
+  "description": "金穗行省·村庄，以河湖为核心，辖 3 地块；PLAIN 2, LAKE 1。物产：COAL 1。"
+ },
+ {
+  "seed": 11896,
+  "members": [
+   11896,
+   11897
+  ],
+  "level": "VILLAGE",
+  "province": 38,
+  "provinceName": "天柱行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.36,
+  "name": "西芳甸村",
+  "color": "#a8875c",
+  "description": "天柱行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：COAL 1。"
+ },
+ {
+  "seed": 13041,
+  "members": [
+   13041,
+   12860
+  ],
+  "level": "VILLAGE",
+  "province": 5,
+  "provinceName": "幽林行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "HORSE": 1,
+   "COAL": 1,
+   "TIMBER": 1
+  },
+  "score": 1.38,
+  "name": "西金穗村",
+  "color": "#a8875c",
+  "description": "幽林行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：HORSE 1, COAL 1。"
+ },
+ {
+  "seed": 5606,
+  "members": [
+   5606,
+   5426,
+   5427
+  ],
+  "level": "VILLAGE",
+  "province": 33,
+  "provinceName": "东苍野行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "HERBS": 1
+  },
+  "score": 1.44,
+  "name": "庆丰村",
+  "color": "#a8875c",
+  "description": "东苍野行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：HERBS 1。"
+ },
+ {
+  "seed": 14225,
+  "members": [
+   14225,
+   14226
+  ],
+  "level": "VILLAGE",
+  "province": 39,
+  "provinceName": "玄峰行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "TIMBER": 1
+  },
+  "score": 1.42,
+  "name": "嘉禾村",
+  "color": "#a8875c",
+  "description": "玄峰行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：TIMBER 1。"
+ },
+ {
+  "seed": 1109,
+  "members": [
+   1109,
+   1108,
+   1288
+  ],
+  "level": "VILLAGE",
+  "province": 34,
+  "provinceName": "雪岭行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {},
+  "score": 1.26,
+  "name": "南禾川村",
+  "color": "#a8875c",
+  "description": "雪岭行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。"
+ },
+ {
+  "seed": 7170,
+  "members": [
+   7170,
+   7169
+  ],
+  "level": "VILLAGE",
+  "province": 6,
+  "provinceName": "广袤行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "HERBS": 1
+  },
+  "score": 1.36,
+  "name": "西禾川村",
+  "color": "#a8875c",
+  "description": "广袤行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：HERBS 1。"
+ },
+ {
+  "seed": 8761,
+  "members": [
+   8761,
+   8580
+  ],
+  "level": "VILLAGE",
+  "province": 7,
+  "provinceName": "焰峰行省",
+  "category": "矿产",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.16,
+  "name": "盐场村",
+  "color": "#a8875c",
+  "description": "焰峰行省·村庄，以矿产为核心，辖 2 地块；PLAIN 2。物产：COAL 1。"
+ },
+ {
+  "seed": 12998,
+  "members": [
+   12998,
+   12817
+  ],
+  "level": "VILLAGE",
+  "province": 40,
+  "provinceName": "林麓行省",
+  "category": "河口",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "HORSE": 1,
+   "COAL": 1
+  },
+  "score": 1.46,
+  "name": "江口村",
+  "color": "#a8875c",
+  "description": "林麓行省·村庄，以河口为核心，辖 2 地块；PLAIN 2。物产：HORSE 1, COAL 1。"
+ },
+ {
+  "seed": 3904,
+  "members": [
+   3904,
+   3724,
+   3725
+  ],
+  "level": "VILLAGE",
+  "province": 8,
+  "provinceName": "赤沙行省",
+  "category": "沙漠",
+  "terrainCount": {
+   "PLAIN": 1,
+   "RIVER": 2
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.36,
+  "name": "流沙村",
+  "color": "#a8875c",
+  "description": "赤沙行省·村庄，以沙漠为核心，辖 3 地块；RIVER 2, PLAIN 1。物产：COAL 1。"
+ },
+ {
+  "seed": 11396,
+  "members": [
+   11396,
+   11397,
+   11576
+  ],
+  "level": "VILLAGE",
+  "province": 9,
+  "provinceName": "青莽行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.52,
+  "name": "金穗村",
+  "color": "#a8875c",
+  "description": "青莽行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：COAL 1。"
+ },
+ {
+  "seed": 7717,
+  "members": [
+   7717,
+   7718
+  ],
+  "level": "VILLAGE",
+  "province": 10,
+  "provinceName": "云原行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "HORSE": 1,
+   "MANDRAKE": 1,
+   "TIMBER": 1
+  },
+  "score": 1.38,
+  "name": "西丰谷村",
+  "color": "#a8875c",
+  "description": "云原行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：HORSE 1, MANDRAKE 1。"
+ },
+ {
+  "seed": 2612,
+  "members": [
+   2612,
+   2431
+  ],
+  "level": "VILLAGE",
+  "province": 43,
+  "provinceName": "森罗行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "TIMBER": 1
+  },
+  "score": 1.52,
+  "name": "丰谷村",
+  "color": "#a8875c",
+  "description": "森罗行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：COAL 1, TIMBER 1。"
+ },
+ {
+  "seed": 11667,
+  "members": [
+   11667,
+   11486
+  ],
+  "level": "VILLAGE",
+  "province": 11,
+  "provinceName": "青芜行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.36,
+  "name": "西嘉禾村",
+  "color": "#a8875c",
+  "description": "青芜行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：COAL 1。"
+ },
+ {
+  "seed": 16078,
+  "members": [
+   16078,
+   15898
+  ],
+  "level": "VILLAGE",
+  "province": 12,
+  "provinceName": "丰饶行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "西平畴村",
+  "color": "#a8875c",
+  "description": "丰饶行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 2655,
+  "members": [
+   2655,
+   2656
+  ],
+  "level": "VILLAGE",
+  "province": 13,
+  "provinceName": "长野行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.44,
+  "name": "安平村",
+  "color": "#a8875c",
+  "description": "长野行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 8632,
+  "members": [
+   8632,
+   8631
+  ],
+  "level": "VILLAGE",
+  "province": 14,
+  "provinceName": "铜丘行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.28,
+  "name": "南芳甸村",
+  "color": "#a8875c",
+  "description": "铜丘行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 10325,
+  "members": [
+   10325,
+   10326,
+   10505
+  ],
+  "level": "VILLAGE",
+  "province": 15,
+  "provinceName": "深樾行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {},
+  "score": 1.42,
+  "name": "平畴村",
+  "color": "#a8875c",
+  "description": "深樾行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。"
+ },
+ {
+  "seed": 11119,
+  "members": [
+   11119,
+   10939,
+   10940
+  ],
+  "level": "VILLAGE",
+  "province": 16,
+  "provinceName": "铁峰行省",
+  "category": "山地",
+  "terrainCount": {
+   "PLAIN": 1,
+   "LAKE": 2
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.52,
+  "name": "苍崖村",
+  "color": "#a8875c",
+  "description": "铁峰行省·村庄，以山地为核心，辖 3 地块；LAKE 2, PLAIN 1。物产：COAL 1。"
+ },
+ {
+  "seed": 1911,
+  "members": [
+   1911,
+   1731,
+   1912
+  ],
+  "level": "VILLAGE",
+  "province": 17,
+  "provinceName": "暮野行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "TIMBER": 1,
+   "HERBS": 1
+  },
+  "score": 1.42,
+  "name": "锦田村",
+  "color": "#a8875c",
+  "description": "暮野行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：TIMBER 1, HERBS 1。"
+ },
+ {
+  "seed": 14705,
+  "members": [
+   14705,
+   14525,
+   14526
+  ],
+  "level": "VILLAGE",
+  "province": 18,
+  "provinceName": "长河行省",
+  "category": "河湖",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "HORSE": 1
+  },
+  "score": 1.42,
+  "name": "水阳村",
+  "color": "#a8875c",
+  "description": "长河行省·村庄，以河湖为核心，辖 3 地块；PLAIN 3。物产：COAL 1, HORSE 1。"
+ },
+ {
+  "seed": 13417,
+  "members": [
+   13417,
+   13236
+  ],
+  "level": "VILLAGE",
+  "province": 19,
+  "provinceName": "翠微行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.42,
+  "name": "青篱村",
+  "color": "#a8875c",
+  "description": "翠微行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 13768,
+  "members": [
+   13768,
+   13588
+  ],
+  "level": "VILLAGE",
+  "province": 20,
+  "provinceName": "青岚行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 1,
+   "LAKE": 1
+  },
+  "resourceCount": {},
+  "score": 1.42,
+  "name": "东金穗村",
+  "color": "#a8875c",
+  "description": "青岚行省·村庄，以海岸为核心，辖 2 地块；PLAIN 1, LAKE 1。"
+ },
+ {
+  "seed": 3179,
+  "members": [
+   3179,
+   2999,
+   3000
+  ],
+  "level": "VILLAGE",
+  "province": 21,
+  "provinceName": "焦土行省",
+  "category": "火山",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "MANDRAKE": 1
+  },
+  "score": 1.26,
+  "name": "黑曜村",
+  "color": "#a8875c",
+  "description": "焦土行省·村庄，以火山为核心，辖 3 地块；PLAIN 3。物产：MANDRAKE 1。"
+ },
+ {
+  "seed": 2039,
+  "members": [
+   2039,
+   2038,
+   2219
+  ],
+  "level": "VILLAGE",
+  "province": 35,
+  "provinceName": "冰冠行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "西锦田村",
+  "color": "#a8875c",
+  "description": "冰冠行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。"
+ },
+ {
+  "seed": 13317,
+  "members": [
+   13317,
+   13137
+  ],
+  "level": "VILLAGE",
+  "province": 22,
+  "provinceName": "银湖行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.38,
+  "name": "西长野村",
+  "color": "#a8875c",
+  "description": "银湖行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 15151,
+  "members": [
+   15151,
+   14970
+  ],
+  "level": "VILLAGE",
+  "province": 41,
+  "provinceName": "寒疆行省",
+  "category": "冰原",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.32,
+  "name": "霜原村",
+  "color": "#a8875c",
+  "description": "寒疆行省·村庄，以冰原为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 13904,
+  "members": [
+   13904,
+   13725,
+   13905
+  ],
+  "level": "VILLAGE",
+  "province": 23,
+  "provinceName": "镜湖行省",
+  "category": "河口",
+  "terrainCount": {
+   "PLAIN": 2,
+   "LAKE": 1
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.46,
+  "name": "潮渡村",
+  "color": "#a8875c",
+  "description": "镜湖行省·村庄，以河口为核心，辖 3 地块；PLAIN 2, LAKE 1。物产：COAL 1。"
+ },
+ {
+  "seed": 10960,
+  "members": [
+   10960,
+   10961,
+   11139
+  ],
+  "level": "VILLAGE",
+  "province": 24,
+  "provinceName": "沃原行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.46,
+  "name": "长野村",
+  "color": "#a8875c",
+  "description": "沃原行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：COAL 1。"
+ },
+ {
+  "seed": 5205,
+  "members": [
+   5205,
+   5204,
+   5384
+  ],
+  "level": "VILLAGE",
+  "province": 25,
+  "provinceName": "银湾行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.46,
+  "name": "沃田村",
+  "color": "#a8875c",
+  "description": "银湾行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：COAL 1。"
+ },
+ {
+  "seed": 4598,
+  "members": [
+   4598,
+   4599,
+   4778
+  ],
+  "level": "VILLAGE",
+  "province": 26,
+  "provinceName": "茂林行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "HORSE": 1,
+   "HERBS": 1
+  },
+  "score": 1.42,
+  "name": "东丰谷村",
+  "color": "#a8875c",
+  "description": "茂林行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：HORSE 1, HERBS 1。"
+ },
+ {
+  "seed": 12204,
+  "members": [
+   12204,
+   12024
+  ],
+  "level": "VILLAGE",
+  "province": 27,
+  "provinceName": "云杉行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.46,
+  "name": "云畴村",
+  "color": "#a8875c",
+  "description": "云杉行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：COAL 1。"
+ },
+ {
+  "seed": 2132,
+  "members": [
+   2132,
+   2133
+  ],
+  "level": "VILLAGE",
+  "province": 28,
+  "provinceName": "碧林行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.42,
+  "name": "东长野村",
+  "color": "#a8875c",
+  "description": "碧林行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 3125,
+  "members": [
+   3125,
+   2945
+  ],
+  "level": "VILLAGE",
+  "province": 36,
+  "provinceName": "松涛行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "HORSE": 1,
+   "TIMBER": 1
+  },
+  "score": 1.42,
+  "name": "东沃田村",
+  "color": "#a8875c",
+  "description": "松涛行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：HORSE 1, TIMBER 1。"
+ },
+ {
+  "seed": 15334,
+  "members": [
+   15334,
+   15333,
+   15514
+  ],
+  "level": "VILLAGE",
+  "province": 42,
+  "provinceName": "雪疆行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "MANDRAKE": 1,
+   "COAL": 1
+  },
+  "score": 1.42,
+  "name": "东云畴村",
+  "color": "#a8875c",
+  "description": "雪疆行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：MANDRAKE 1, COAL 1。"
+ },
+ {
+  "seed": 16487,
+  "members": [
+   16487,
+   16307,
+   16486
+  ],
+  "level": "VILLAGE",
+  "province": 29,
+  "provinceName": "幽篁行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "HERBS": 1
+  },
+  "score": 1.42,
+  "name": "东庆丰村",
+  "color": "#a8875c",
+  "description": "幽篁行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：HERBS 1。"
+ },
+ {
+  "seed": 16089,
+  "members": [
+   16089,
+   15909
+  ],
+  "level": "VILLAGE",
+  "province": 30,
+  "provinceName": "霜原行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "HORSE": 1
+  },
+  "score": 1.44,
+  "name": "秋成村",
+  "color": "#a8875c",
+  "description": "霜原行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：HORSE 1。"
+ },
+ {
+  "seed": 2547,
+  "members": [
+   2547,
+   2367,
+   2548
+  ],
+  "level": "VILLAGE",
+  "province": 37,
+  "provinceName": "海疆行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {},
+  "score": 1.38,
+  "name": "西沃田村",
+  "color": "#a8875c",
+  "description": "海疆行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。"
+ },
+ {
+  "seed": 8094,
+  "members": [
+   8094,
+   8095
+  ],
+  "level": "VILLAGE",
+  "province": 31,
+  "provinceName": "平畴行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.38,
+  "name": "西云畴村",
+  "color": "#a8875c",
+  "description": "平畴行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 13823,
+  "members": [
+   13823,
+   13643
+  ],
+  "level": "VILLAGE",
+  "province": 44,
+  "provinceName": "川流行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "TIMBER": 1
+  },
+  "score": 1.42,
+  "name": "东安平村",
+  "color": "#a8875c",
+  "description": "川流行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：TIMBER 1。"
+ },
+ {
+  "seed": 11442,
+  "members": [
+   11442,
+   11262,
+   11263
+  ],
+  "level": "VILLAGE",
+  "province": 0,
+  "provinceName": "苍野行省",
+  "category": "河湖",
+  "terrainCount": {
+   "PLAIN": 1,
+   "LAKE": 2
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "湖畔村",
+  "color": "#a8875c",
+  "description": "苍野行省·村庄，以河湖为核心，辖 3 地块；LAKE 2, PLAIN 1。"
+ },
+ {
+  "seed": 12731,
+  "members": [
+   12731,
+   12550,
+   12551
+  ],
+  "level": "VILLAGE",
+  "province": 1,
+  "provinceName": "暮森行省",
+  "category": "矿产",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.16,
+  "name": "煤都村",
+  "color": "#a8875c",
+  "description": "暮森行省·村庄，以矿产为核心，辖 3 地块；PLAIN 3。物产：COAL 1。"
+ },
+ {
+  "seed": 4380,
+  "members": [
+   4380,
+   4379,
+   4559
+  ],
+  "level": "VILLAGE",
+  "province": 32,
+  "provinceName": "龙脊行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "MANDRAKE": 2,
+   "TIMBER": 1,
+   "HERBS": 1
+  },
+  "score": 1.42,
+  "name": "东秋成村",
+  "color": "#a8875c",
+  "description": "龙脊行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：MANDRAKE 2, TIMBER 1。"
+ },
+ {
+  "seed": 13602,
+  "members": [
+   13602,
+   13423,
+   13603
+  ],
+  "level": "VILLAGE",
+  "province": 2,
+  "provinceName": "翠林行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "HORSE": 1,
+   "TIMBER": 1
+  },
+  "score": 1.36,
+  "name": "西青篱村",
+  "color": "#a8875c",
+  "description": "翠林行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：HORSE 1, TIMBER 1。"
+ },
+ {
+  "seed": 6934,
+  "members": [
+   6934,
+   6933,
+   6935
+  ],
+  "level": "VILLAGE",
+  "province": 3,
+  "provinceName": "林海行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "HORSE": 1,
+   "TIMBER": 1
+  },
+  "score": 1.42,
+  "name": "东芳甸村",
+  "color": "#a8875c",
+  "description": "林海行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：COAL 1, HORSE 1。"
+ },
+ {
+  "seed": 7857,
+  "members": [
+   7857,
+   7677
+  ],
+  "level": "VILLAGE",
+  "province": 4,
+  "provinceName": "金穗行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "南金穗村",
+  "color": "#a8875c",
+  "description": "金穗行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 11538,
+  "members": [
+   11538,
+   11358
+  ],
+  "level": "VILLAGE",
+  "province": 38,
+  "provinceName": "天柱行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.26,
+  "name": "南嘉禾村",
+  "color": "#a8875c",
+  "description": "天柱行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 13760,
+  "members": [
+   13760,
+   13759,
+   13761
+  ],
+  "level": "VILLAGE",
+  "province": 5,
+  "provinceName": "幽林行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "HERBS": 1
+  },
+  "score": 1.32,
+  "name": "南秋成村",
+  "color": "#a8875c",
+  "description": "幽林行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：HERBS 1。"
+ },
+ {
+  "seed": 3267,
+  "members": [
+   3267,
+   3087
+  ],
+  "level": "VILLAGE",
+  "province": 33,
+  "provinceName": "东苍野行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "南丰谷村",
+  "color": "#a8875c",
+  "description": "东苍野行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 14944,
+  "members": [
+   14944,
+   14764,
+   14765
+  ],
+  "level": "VILLAGE",
+  "province": 39,
+  "provinceName": "玄峰行省",
+  "category": "山地",
+  "terrainCount": {
+   "PLAIN": 2,
+   "LAKE": 1
+  },
+  "resourceCount": {},
+  "score": 1.42,
+  "name": "天柱村",
+  "color": "#a8875c",
+  "description": "玄峰行省·村庄，以山地为核心，辖 3 地块；PLAIN 2, LAKE 1。"
+ },
+ {
+  "seed": 1126,
+  "members": [
+   1126,
+   945,
+   946
+  ],
+  "level": "VILLAGE",
+  "province": 34,
+  "provinceName": "雪岭行省",
+  "category": "矿产",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.1,
+  "name": "玉川村",
+  "color": "#a8875c",
+  "description": "雪岭行省·村庄，以矿产为核心，辖 3 地块；PLAIN 3。物产：COAL 1。"
+ },
+ {
+  "seed": 6628,
+  "members": [
+   6628,
+   6627
+  ],
+  "level": "VILLAGE",
+  "province": 6,
+  "provinceName": "广袤行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "南长野村",
+  "color": "#a8875c",
+  "description": "广袤行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。"
+ },
+ {
+  "seed": 6246,
+  "members": [
+   6246,
+   6065,
+   6066
+  ],
+  "level": "VILLAGE",
+  "province": 7,
+  "provinceName": "焰峰行省",
+  "category": "矿产",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "COAL": 2
+  },
+  "score": 1.1,
+  "name": "炉峰村",
+  "color": "#a8875c",
+  "description": "焰峰行省·村庄，以矿产为核心，辖 3 地块；PLAIN 3。物产：COAL 2。"
+ },
+ {
+  "seed": 11549,
+  "members": [
+   11549,
+   11550,
+   11728
+  ],
+  "level": "VILLAGE",
+  "province": 40,
+  "provinceName": "林麓行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {},
+  "score": 1.42,
+  "name": "东禾川村",
+  "color": "#a8875c",
+  "description": "林麓行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。"
+ },
+ {
+  "seed": 4448,
+  "members": [
+   4448,
+   4267
+  ],
+  "level": "VILLAGE",
+  "province": 8,
+  "provinceName": "赤沙行省",
+  "category": "沙漠",
+  "terrainCount": {
+   "PLAIN": 1,
+   "RIVER": 1
+  },
+  "resourceCount": {
+   "FISH": 1
+  },
+  "score": 1.36,
+  "name": "旱泉村",
+  "color": "#a8875c",
+  "description": "赤沙行省·村庄，以沙漠为核心，辖 2 地块；PLAIN 1, RIVER 1。物产：FISH 1。"
+ },
+ {
+  "seed": 11221,
+  "members": [
+   11221,
+   11040
+  ],
+  "level": "VILLAGE",
+  "province": 9,
+  "provinceName": "青莽行省",
+  "category": "河口",
+  "terrainCount": {
+   "PLAIN": 1,
+   "LAKE": 1
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.42,
+  "name": "青津村",
+  "color": "#a8875c",
+  "description": "青莽行省·村庄，以河口为核心，辖 2 地块；PLAIN 1, LAKE 1。物产：COAL 1。"
+ },
+ {
+  "seed": 9876,
+  "members": [
+   9876,
+   9695,
+   9696
+  ],
+  "level": "VILLAGE",
+  "province": 10,
+  "provinceName": "云原行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "南沃田村",
+  "color": "#a8875c",
+  "description": "云原行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。"
+ },
+ {
+  "seed": 2243,
+  "members": [
+   2243,
+   2242
+  ],
+  "level": "VILLAGE",
+  "province": 43,
+  "provinceName": "森罗行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "TIMBER": 1
+  },
+  "score": 1.42,
+  "name": "东嘉禾村",
+  "color": "#a8875c",
+  "description": "森罗行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：TIMBER 1。"
+ },
+ {
+  "seed": 11661,
+  "members": [
+   11661,
+   11480
+  ],
+  "level": "VILLAGE",
+  "province": 11,
+  "provinceName": "青芜行省",
+  "category": "河湖",
+  "terrainCount": {
+   "PLAIN": 1,
+   "LAKE": 1
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "沧浪村",
+  "color": "#a8875c",
+  "description": "青芜行省·村庄，以河湖为核心，辖 2 地块；PLAIN 1, LAKE 1。"
+ },
+ {
+  "seed": 15887,
+  "members": [
+   15887,
+   15707,
+   15888
+  ],
+  "level": "VILLAGE",
+  "province": 12,
+  "provinceName": "丰饶行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "COAL": 1
+  },
+  "score": 1.36,
+  "name": "南云畴村",
+  "color": "#a8875c",
+  "description": "丰饶行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：COAL 1。"
+ },
+ {
+  "seed": 2658,
+  "members": [
+   2658,
+   2659,
+   2837
+  ],
+  "level": "VILLAGE",
+  "province": 13,
+  "provinceName": "长野行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "MANDRAKE": 1
+  },
+  "score": 1.36,
+  "name": "南庆丰村",
+  "color": "#a8875c",
+  "description": "长野行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：MANDRAKE 1。"
+ },
+ {
+  "seed": 11334,
+  "members": [
+   11334,
+   11153
+  ],
+  "level": "VILLAGE",
+  "province": 14,
+  "provinceName": "铜丘行省",
+  "category": "山地",
+  "terrainCount": {
+   "PLAIN": 1,
+   "HILL": 1
+  },
+  "resourceCount": {
+   "HORSE": 1
+  },
+  "score": 1.26,
+  "name": "铁峰村",
+  "color": "#a8875c",
+  "description": "铜丘行省·村庄，以山地为核心，辖 2 地块；PLAIN 1, HILL 1。物产：HORSE 1。"
+ },
+ {
+  "seed": 10518,
+  "members": [
+   10518,
+   10517,
+   10697
+  ],
+  "level": "VILLAGE",
+  "province": 15,
+  "provinceName": "深樾行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {},
+  "score": 1.38,
+  "name": "西庆丰村",
+  "color": "#a8875c",
+  "description": "深樾行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。"
+ },
+ {
+  "seed": 9672,
+  "members": [
+   9672,
+   9492
+  ],
+  "level": "VILLAGE",
+  "province": 16,
+  "provinceName": "铁峰行省",
+  "category": "山地",
+  "terrainCount": {
+   "PLAIN": 1,
+   "HILL": 1
+  },
+  "resourceCount": {},
+  "score": 1.36,
+  "name": "玄岭村",
+  "color": "#a8875c",
+  "description": "铁峰行省·村庄，以山地为核心，辖 2 地块；PLAIN 1, HILL 1。"
+ },
+ {
+  "seed": 2450,
+  "members": [
+   2450,
+   2271
+  ],
+  "level": "VILLAGE",
+  "province": 17,
+  "provinceName": "暮野行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 2
+  },
+  "resourceCount": {
+   "TIMBER": 1
+  },
+  "score": 1.42,
+  "name": "东平畴村",
+  "color": "#a8875c",
+  "description": "暮野行省·村庄，以海岸为核心，辖 2 地块；PLAIN 2。物产：TIMBER 1。"
+ },
+ {
+  "seed": 16141,
+  "members": [
+   16141,
+   15961,
+   15962
+  ],
+  "level": "VILLAGE",
+  "province": 18,
+  "provinceName": "长河行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "MANDRAKE": 1,
+   "HORSE": 1
+  },
+  "score": 1.38,
+  "name": "西安平村",
+  "color": "#a8875c",
+  "description": "长河行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：MANDRAKE 1, HORSE 1。"
+ },
+ {
+  "seed": 13954,
+  "members": [
+   13954,
+   13774,
+   13775
+  ],
+  "level": "VILLAGE",
+  "province": 19,
+  "provinceName": "翠微行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "TIMBER": 1
+  },
+  "score": 1.42,
+  "name": "东锦田村",
+  "color": "#a8875c",
+  "description": "翠微行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：TIMBER 1。"
+ },
+ {
+  "seed": 15924,
+  "members": [
+   15924,
+   15743,
+   15744
+  ],
+  "level": "VILLAGE",
+  "province": 20,
+  "provinceName": "青岚行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "TIMBER": 1
+  },
+  "score": 1.42,
+  "name": "东青篱村",
+  "color": "#a8875c",
+  "description": "青岚行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：TIMBER 1。"
+ },
+ {
+  "seed": 3531,
+  "members": [
+   3531,
+   3351,
+   3352
+  ],
+  "level": "VILLAGE",
+  "province": 21,
+  "provinceName": "焦土行省",
+  "category": "火山",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {},
+  "score": 1.0,
+  "name": "焰口村",
+  "color": "#a8875c",
+  "description": "焦土行省·村庄，以火山为核心，辖 3 地块；PLAIN 3。"
+ },
+ {
+  "seed": 1677,
+  "members": [
+   1677,
+   1497,
+   1676
+  ],
+  "level": "VILLAGE",
+  "province": 35,
+  "provinceName": "冰冠行省",
+  "category": "海岸",
+  "terrainCount": {
+   "PLAIN": 3
+  },
+  "resourceCount": {
+   "COAL": 1,
+   "MANDRAKE": 1
+  },
+  "score": 1.36,
+  "name": "南安平村",
+  "color": "#a8875c",
+  "description": "冰冠行省·村庄，以海岸为核心，辖 3 地块；PLAIN 3。物产：COAL 1, MANDRAKE 1。"
+ }
+]

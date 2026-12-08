@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阵营编辑 · 标签卡布局预览</title>
+<style>
+  :root{
+    --bg:#0d0f1c; --panel:#161a2e; --panel2:#1d2239; --border:#2a3150;
+    --text:#e8e8f0; --muted:#8890b0; --gold:#d8b45a; --blue:#7db0ff;
+    --green:#6bc98a; --red:#e5484d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:13px}
+  .topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid var(--border);background:rgba(13,15,28,.75)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .sigil{font-size:26px;color:var(--gold)}
+  .brand h1{margin:0;font-size:17px;letter-spacing:1px;font-weight:600}
+  .brand p{margin:2px 0 0;font-size:10px;letter-spacing:2px;color:var(--muted)}
+  .topmeta{color:var(--muted);font-size:12px}
+  .layout{display:flex;min-height:calc(100vh - 64px)}
+  .sidebar{width:280px;flex:none;border-right:1px solid var(--border);background:rgba(22,26,46,.85);display:flex;flex-direction:column}
+  .phead{padding:16px 14px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+  .phead h2{margin:0;font-size:14px;letter-spacing:1px}
+  .btn{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px}
+  .btn.primary{background:var(--gold);border-color:var(--gold);color:#1a1508;font-weight:600}
+  .search{margin:10px 12px 2px}
+  .search input{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:7px 10px;font-size:12px;outline:none}
+  .list{padding:8px 10px;flex:1}
+  .item{position:relative;padding:10px 14px;margin-bottom:6px;border:1px solid transparent;border-radius:9px;background:var(--panel2);cursor:pointer}
+  .item:hover{border-color:var(--border)}
+  .item.active{border-color:var(--gold);background:linear-gradient(135deg,rgba(216,180,90,.12),rgba(124,140,255,.08));box-shadow:inset 3px 0 0 var(--gold)}
+  .item .t{font-weight:600;margin-bottom:3px}
+  .item .d{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:18px}
+  .item .m{margin-top:7px}
+  .badge{font-size:10px;color:var(--gold);background:rgba(216,180,90,.1);padding:2px 7px;border-radius:20px;border:1px solid rgba(216,180,90,.25)}
+  .editor{flex:1;min-width:0;padding:22px 30px 40px;overflow:auto}
+  .ehead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+  .ehead h2{margin:0;font-size:20px;letter-spacing:1px}
+  .ehead p{margin:5px 0 0;color:var(--muted);font-size:11px}
+  .save{font-size:11px;color:var(--green)}
+  .save i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px}
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:18px;overflow-x:auto}
+  .tab{padding:10px 16px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;font-size:13px}
+  .tab:hover{color:var(--text)}
+  .tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+  .tab .num{margin-left:6px;font-size:10px;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:1px 6px}
+  .tab.on .num{color:var(--gold);border-color:rgba(216,180,90,.4)}
+  .panel{display:none}
+  .panel.on{display:block}
+  .card{border:1px solid var(--border);border-radius:12px;background:rgba(29,34,57,.55);padding:16px 18px;margin-bottom:16px}
+  .ctitle{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:14px;font-size:14px}
+  .icon{color:var(--gold)}
+  .ctitle small{font-weight:400;color:var(--muted);font-size:11px}
+  .ctitle .right{margin-left:auto}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+  .input{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--text);font-size:12px;min-height:34px;display:flex;align-items:center;justify-content:space-between}
+  .input .ph{color:#5f6688}
+  .input .arrow{color:var(--gold)}
+  .total{background:rgba(216,180,90,.1);border:1px solid rgba(216,180,90,.3);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--gold)}
+  .total b{font-size:14px;margin-left:6px}
+  .track{height:8px;border-radius:6px;background:var(--panel2);overflow:hidden;margin:10px 0 16px}
+  .fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));width:48%}
+  .devwrap{display:grid;grid-template-columns:280px 1fr;gap:20px}
+  .radar{text-align:center}
+  .radar svg{width:240px;height:240px}
+  .radar .cap{font-size:11px;color:var(--muted)}
+  .radar-grid polygon{fill:none;stroke:var(--border)}
+  .radar-grid line{stroke:var(--border)}
+  .radar-area{fill:rgba(216,180,90,.22);stroke:var(--gold);stroke-width:2}
+  .vl{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+  .vl:last-child{border:0}
+  .vl .name{width:70px;font-size:12px}
+  .vl .val{width:34px;text-align:right;font-weight:600}
+  .vl .bar{flex:1;height:6px;background:var(--panel2);border-radius:4px;display:flex;overflow:hidden}
+  .seg{height:100%}
+  .seg.a{background:#5b6fc4}.seg.b{background:#b47ec4}.seg.c{background:var(--gold)}
+  .legend{display:flex;gap:16px;margin-top:12px;font-size:11px;color:var(--muted)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+  .note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px;padding:9px 12px;background:rgba(13,15,28,.5);border-radius:8px}
+  .axisgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .axis{border:1px solid var(--border);border-radius:10px;padding:12px;background:rgba(13,15,28,.4)}
+  .axis .h{display:flex;justify-content:space-between;align-items:center}
+  .axis .h strong{font-size:13px}
+  .tag{font-size:10px;border:1px solid var(--border);border-radius:10px;padding:1px 6px;color:var(--muted)}
+  .axis .dir{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:8px 0}
+  .scales{display:flex;gap:4px}
+  .scale{flex:1;text-align:center;border:1px solid var(--border);border-radius:6px;padding:6px 2px;font-size:10px;color:var(--muted);background:var(--panel2)}
+  .scale.on{border-color:var(--gold);color:var(--gold);background:rgba(216,180,90,.12)}
+  .axis .fx{margin-top:9px;font-size:11px;color:var(--green)}
+  .techs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tech{border:1px solid rgba(216,180,90,.35);background:rgba(216,180,90,.1);color:var(--gold);border-radius:5px;padding:3px 9px;font-size:11px}
+  .compose{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center}
+  .pie{text-align:center}
+  .pie svg{width:170px;height:170px}
+  .pie .cap{font-size:11px;color:var(--muted)}
+  .rrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px}
+  .rrow .sw{width:10px;height:10px;border-radius:50%}
+  .rrow .role{font-size:10px;color:var(--muted)}
+  .rrow .num{margin-left:auto;color:var(--gold)}
+  .subtabs{display:flex;gap:6px;margin:14px 0 10px}
+  .subtab{padding:5px 12px;border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--muted);cursor:pointer}
+  .subtab.on{color:var(--gold);border-color:rgba(216,180,90,.5);background:rgba(216,180,90,.08)}
+  .rights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .rcard{border:1px solid var(--border);border-radius:9px;padding:10px;background:rgba(13,15,28,.4)}
+  .rcard .h{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+  .rcard .lock{font-size:10px;color:var(--muted)}
+  .rcard .sel{margin-top:8px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:11px;color:var(--muted)}
+  .tip{margin:16px 30px 30px;padding:10px 14px;border:1px dashed var(--border);border-radius:8px;color:var(--muted);font-size:11px;line-height:1.7}
+  @media(max-width:900px){.layout{flex-direction:column}.sidebar{width:100%;height:260px}.devwrap,.compose{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="sigil">✦</span><div><h1>奇幻设定管理器</h1><p>FANTASY CODEX · 阵营志</p></div></div>
+  <div class="topmeta">世界建构控制台 · 第一卷</div>
+</div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="phead"><h2>阵营列表</h2><button class="btn primary">+ 新建</button></div>
+    <div class="search"><input placeholder="搜索阵营名称或简介"></div>
+    <div class="list">
+      <div class="item active"><div class="t">苍穹议会</div><div class="d">以秩序为基石的城邦联合体……</div><div class="m"><span class="badge">社会发展度 24</span></div></div>
+      <div class="item"><div class="t">永夜圣殿</div><div class="d">追逐星辰秘仪的隐修结社……</div><div class="m"><span class="badge">社会发展度 18</span></div></div>
+      <div class="item"><div class="t">铁砧同盟</div><div class="d">以锻造与贸易立身的城邦联盟……</div><div class="m"><span class="badge">社会发展度 15</span></div></div>
+      <div class="item"><div class="t">荒野逐风者</div><div class="d">在边境自由迁徙的游牧部族……</div><div class="m"><span class="badge">社会发展度 9</span></div></div>
+    </div>
+  </aside>
+
+  <section class="editor">
+    <div class="ehead">
+      <div><h2>编辑阵营</h2><p>ID #1 · 修改后自动保存</p></div>
+      <div><button class="btn">关闭</button> <span class="save"><i></i>已保存</span></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab on" data-t="base">基础设定</div>
+      <div class="tab" data-t="culture">文化<span class="num">3</span></div>
+      <div class="tab" data-t="value">价值观<span class="num">7/15</span></div>
+      <div class="tab" data-t="tech">科技<span class="num">6</span></div>
+      <div class="tab" data-t="race">种族<span class="num">4</span></div>
+    </div>
+
+    <div class="panel on" id="base">
+      <div class="card">
+        <div class="ctitle"><span class="icon">◈</span> 基本信息</div>
+        <div class="grid2">
+          <div class="field"><label>阵营名称</label><div class="input">苍穹议会</div></div>
+          <div class="field"><label>阵营简介</label><div class="input">以秩序为基石的城邦联合体</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctitle"><span class="icon">⚜</span> 政体 <small>组织形态 · 权力制度 · 议政制度</small></div>
+        <div class="grid3">
+          <div class="field"><label>组织形态</label><div class="input">城邦联邦 <span class="arrow">›</span></div></div>
+          <div class="field"><label>权力制度</label><div class="input">财阀统治 <span class="arrow">›</span></div></div>
+          <div class="field"><label>议政制度</label><div class="input">长老会议 <span class="arrow">›</span></div></div>
+        </div>
+        <div class="note">三项政体从图谱弹窗中挑选，选中后社会发展度随之更新。</div>
+      </div>
+      <div class="card">
+        <div class="ctitle"><span class="icon">✧</span> 社会发展 <small>由政体、科技与价值观共同决定 · 只读</small><span class="total right">社会发展度 <b>24</b></span></div>
+        <div class="track"><div class="fill"></div></div>
+        <div class="devwrap">
+          <div class="radar">
+            <svg viewBox="0 0 240 240" role="img" aria-label="五维理念雷达图">
+              <g class="radar-grid">
+                <polygon points="120,30 206,86 174,190 66,190 34,86"></polygon>
+                <polygon points="120,60 182,101 158,166 82,166 58,101"></polygon>
+                <polygon points="120,90 158,116 142,142 98,142 82,116"></polygon>
+                <line x1="120" y1="120" x2="120" y2="30"></line>
+                <line x1="120" y1="120" x2="206" y2="86"></line>
+                <line x1="120" y1="120" x2="174" y2="190"></line>
+                <line x1="120" y1="120" x2="66" y2="190"></line>
+                <line x1="120" y1="120" x2="34" y2="86"></line>
+              </g>
+              <polygon class="radar-area" points="120,66 172,100 150,163 78,175 55,95"></polygon>
+            </svg>
+            <div class="cap">虚线为零值基准，越向外表示该理念越强</div>
+          </div>
+          <div>
+            <div class="vl"><span class="name">毁灭</span><span class="val">-4</span><div class="bar"><div class="seg a" style="width:20%"></div></div></div>
+            <div class="vl"><span class="name">融合</span><span class="val">+6</span><div class="bar"><div class="seg b" style="width:30%"></div></div></div>
+            <div class="vl"><span class="name">秩序</span><span class="val">+9</span><div class="bar"><div class="seg a" style="width:45%"></div><div class="seg c" style="width:10%"></div></div></div>
+            <div class="vl"><span class="name">理性</span><span class="val">+7</span><div class="bar"><div class="seg b" style="width:35%"></div></div></div>
+            <div class="vl"><span class="name">自然</span><span class="val">+6</span><div class="bar"><div class="seg c" style="width:30%"></div></div></div>
+            <div class="legend"><span><i style="background:#5b6fc4"></i>政体</span><span><i style="background:#b47ec4"></i>价值观</span><span><i style="background:var(--gold)"></i>科技</span></div>
+          </div>
+        </div>
+        <div class="note">每项理念 = 政体贡献 + 价值观增减 + 科技产出；社会发展度为五项有效理念之和。</div>
+      </div>
+    </div>
+
+    <div class="panel" id="culture">
+      <div class="card">
+        <div class="ctitle"><span class="icon">✦</span> 文化归属 <small>占比合计 100%，主流由占比与亚文化层级派生</small><span class="save right"><i></i>已自动保存</span></div>
+        <div style="display:flex;align-items:center;gap:22px;margin:10px 0 16px">
+          <div style="position:relative;width:120px;height:120px;border-radius:50%;flex:0 0 120px;background:conic-gradient(var(--gold) 0 45%, #5ea0e6 45% 75%, var(--muted) 75% 100%)">
+            <div style="position:absolute;top:22px;left:22px;right:22px;bottom:22px;border-radius:50%;background:#0d0f1c;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <span style="font-size:10px;color:#8f97b5">占比合计</span><b style="font-size:18px;color:var(--gold)">100%</b>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+            <div style="display:flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid rgba(216,180,90,.55);border-radius:7px;background:rgba(216,180,90,.06)"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--gold)"></i>城邦契约文化 <b style="color:var(--gold);font-size:10px">主流</b> <span style="color:var(--gold);margin-left:auto">45%</span></div>
+            <div style="display:flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--border);border-radius:7px;background:rgba(15,18,34,.5)"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#5ea0e6"></i>行会契约亚文化 <b style="color:#5ea0e6;font-size:10px">官方</b> <span style="margin-left:auto">30%</span></div>
+            <div style="display:flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--border);border-radius:7px;background:rgba(15,18,34,.5)"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--muted)"></i>荒野逐风文化 <span style="margin-left:auto">25%</span></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0">
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:170px">城邦契约文化 <b style="color:var(--gold);font-size:10px">主流</b></span><div style="flex:1;height:6px;border-radius:3px;background:var(--border)"><div style="width:45%;height:6px;border-radius:3px;background:var(--gold)"></div></div><span style="width:42px;text-align:right;color:var(--gold)">45%</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:170px">行会契约亚文化 <b style="color:#5ea0e6;font-size:10px">官方</b></span><div style="flex:1;height:6px;border-radius:3px;background:var(--border)"><div style="width:30%;height:6px;border-radius:3px;background:#5ea0e6"></div></div><span style="width:42px;text-align:right">30%</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:170px">荒野逐风文化</span><div style="flex:1;height:6px;border-radius:3px;background:var(--border)"><div style="width:25%;height:6px;border-radius:3px;background:var(--muted)"></div></div><span style="width:42px;text-align:right">25%</span></div>
+        </div>
+        <div class="note">主文化 + 亚文化合计 75% → 主文化为「城邦契约文化」；若某个亚文化单独超过 50%，则以该亚文化为主流文化。主流与官方文化的「文化特有」轴自动加入本阵营。</div>
+      </div>
+    </div>
+
+    <div class="panel" id="value">
+      <div class="card">
+        <div class="ctitle"><span class="icon">⚖</span> 价值观 <small>通用轴 + 主流/官方文化特有轴，每条选一档</small><span class="total right">已选择 <b>7/15</b></span></div>
+        <div class="axisgrid">
+          <div class="axis"><div class="h"><strong>秩序 ↔ 自由</strong><span class="tag">通用</span></div><div class="dir"><span>秩序</span><span>自由</span></div><div class="scales"><div class="scale">极端</div><div class="scale on">一般</div><div class="scale">中立</div><div class="scale">一般</div><div class="scale">极端</div></div><div class="fx">秩序 +3 · 自由 -3</div></div>
+          <div class="axis"><div class="h"><strong>传统 ↔ 革新</strong><span class="tag">通用</span></div><div class="dir"><span>传统</span><span>革新</span></div><div class="scales"><div class="scale">极端</div><div class="scale">一般</div><div class="scale on">中立</div><div class="scale">一般</div><div class="scale">极端</div></div><div class="fx">中立尺度，不产生理念增减</div></div>
+          <div class="axis"><div class="h"><strong>虔信 ↔ 理性</strong><span class="tag">通用</span></div><div class="dir"><span>虔信</span><span>理性</span></div><div class="scales"><div class="scale">极端</div><div class="scale">一般</div><div class="scale">中立</div><div class="scale on">一般</div><div class="scale">极端</div></div><div class="fx">理性 +2 · 虔信 -2</div></div>
+          <div class="axis"><div class="h"><strong>集权 ↔ 分权</strong><span class="tag">阵营专属</span></div><div class="dir"><span>集权</span><span>分权</span></div><div class="scales"><div class="scale">极端</div><div class="scale on">一般</div><div class="scale">中立</div><div class="scale">一般</div><div class="scale">极端</div></div><div class="fx">秩序 +2 · 融合 -2</div></div>
+        </div>
+        <div class="note">此处仅显示 4 条轴作为示意，实际页面为 10 条轴，两列排布。</div>
+      </div>
+    </div>
+
+    <div class="panel" id="tech">
+      <div class="card">
+        <div class="ctitle"><span class="icon">⌬</span> 科技 <small>科技按其设定的理念产出结算，解锁受有效理念限制</small></div>
+        <div style="height:220px;border:1px solid var(--border);border-radius:8px;background:rgba(13,15,28,.5);display:flex;align-items:center;justify-content:space-around;gap:12px;margin:10px 0">
+          <div style="width:150px;padding:12px;border:1px solid var(--gold);border-radius:8px;text-align:center;box-shadow:0 0 0 3px rgba(216,180,90,.25)"><strong>冶金术</strong><div style="font-size:10px;color:var(--gold)">已研发 · 点击取消</div></div>
+          <div style="color:var(--muted)">→</div>
+          <div style="width:150px;padding:12px;border:1px solid var(--border);border-radius:8px;text-align:center"><strong>城邦规划</strong><div style="font-size:10px;color:var(--muted)">可研发 · 点击选择</div></div>
+          <div style="color:var(--muted)">→</div>
+          <div style="width:150px;padding:12px;border:1px solid var(--border);border-radius:8px;text-align:center;opacity:.55"><strong>律法编纂</strong><div style="font-size:10px;color:#e5484d">条件不足</div></div>
+        </div>
+        <div class="techs"><span class="tech">冶金术</span><span class="tech">城邦规划</span><span class="tech">文字记录</span><span class="tech">灌溉农业</span><span class="tech">律法编纂</span><span class="tech">石造建筑</span></div>
+        <div class="note">图谱已内嵌到本页面：点击节点研发 / 取消，取消时自动移除后续依赖；每次点击立即自动保存，图谱下方实时预览研发后有效理念。</div>
+      </div>
+    </div>
+
+    <div class="panel" id="race">
+      <div class="card">
+        <div class="ctitle"><span class="icon">⚜</span> 种族 <small>主体 + 次要，按比例绘制饼图；未列入者采用预设权利</small></div>
+        <div class="grid2" style="margin-bottom:12px">
+          <div class="field"><label>主体种族</label><div class="input">人类</div></div>
+          <div class="field"><label>次要种族</label><div class="input">精灵 · 矮人</div></div>
+        </div>
+        <div class="compose">
+          <div class="pie">
+            <svg viewBox="0 0 180 180" role="img" aria-label="种族人口饼图">
+              <circle cx="90" cy="90" r="58" fill="none" stroke="#d8b45a" stroke-width="24" stroke-dasharray="218 366" stroke-dashoffset="0" transform="rotate(-90 90 90)"></circle>
+              <circle cx="90" cy="90" r="58" fill="none" stroke="#7db0ff" stroke-width="24" stroke-dasharray="110 366" stroke-dashoffset="-218" transform="rotate(-90 90 90)"></circle>
+              <circle cx="90" cy="90" r="58" fill="none" stroke="#6bc98a" stroke-width="24" stroke-dasharray="73 366" stroke-dashoffset="-328" transform="rotate(-90 90 90)"></circle>
+              <circle cx="90" cy="90" r="42" fill="rgba(13,15,28,.85)"></circle>
+              <text x="90" y="86" text-anchor="middle" fill="#8890b0" font-size="11">已分配</text>
+              <text x="90" y="108" text-anchor="middle" fill="#d8b45a" font-size="18">82%</text>
+            </svg>
+            <div class="cap">其余 18% 为其他种族</div>
+          </div>
+          <div>
+            <div class="rrow"><span class="sw" style="background:#d8b45a"></span>人类 <span class="role">主体</span><span class="num">60%</span></div>
+            <div class="rrow"><span class="sw" style="background:#7db0ff"></span>精灵 <span class="role">次要</span><span class="num">22%</span></div>
+            <div class="rrow"><span class="sw" style="background:#6bc98a"></span>矮人 <span class="role">次要</span><span class="num">18%</span></div>
+            <div class="rrow"><span class="sw" style="background:#888780"></span>其他种族 <span class="role">预设</span><span class="num">18%</span></div>
+          </div>
+        </div>
+        <div class="subtabs"><div class="subtab on">主体种族</div><div class="subtab">次要种族</div><div class="subtab">预设次要种族权利</div></div>
+        <div class="rights">
+          <div class="rcard"><div class="h"><span>公民权</span></div><div class="sel">完整公民权</div></div>
+          <div class="rcard"><div class="h"><span>奴役类型</span><span class="lock">未解锁</span></div><div class="sel">不设置</div></div>
+          <div class="rcard"><div class="h"><span>净化方式</span><span class="lock">未解锁</span></div><div class="sel">不设置</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">预览说明：点击上方标签可切换内容。「基础设定」内含基本信息、政体与社会发展（只读计算）；左侧阵营列表保持不变，其余标签均可编辑并自动保存。此页仅演示布局，不连接后端。</div>
+  </section>
+</div>
+<script>
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+      document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');
+      document.getElementById(t.dataset.t).classList.add('on');
+    })
+  });
+  document.querySelectorAll('.subtab').forEach(function(t){
+    t.addEventListener('click',function(){
+      t.parentNode.querySelectorAll('.subtab').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');
+    })
+  });
+</script>
+</body>
+</html>

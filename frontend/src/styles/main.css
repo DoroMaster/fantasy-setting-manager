@@ -1,0 +1,2050 @@
+:root {
+  --bg: #0d0f1c;
+  --panel: #161a2e;
+  --panel-2: #1d2239;
+  --border: #2a3150;
+  --text: #e8eaf5;
+  --muted: #8f97b5;
+  --gold: #d8b45a;
+  /* 理性蓝：作为默认强调色，与理念法典保持一致 */
+  --accent: #3b82f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(circle at 20% 0%, #1b2140 0%, #0d0f1c 55%);
+  color: var(--text);
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+.app-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 72px;
+  flex-shrink: 0;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(13, 15, 28, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-sigil {
+  font-size: 32px;
+  color: var(--gold);
+  text-shadow: 0 0 18px rgba(216, 180, 90, 0.5);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.topbar-meta {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: rgba(22, 26, 46, 0.85);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-head {
+  padding: 18px 18px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.list-search {
+  padding: 10px 12px 2px;
+  flex-shrink: 0;
+}
+
+.faction-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.faction-item {
+  position: relative;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--panel-2);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.faction-item:hover {
+  border-color: var(--border);
+  transform: translateX(2px);
+}
+
+.faction-item.active {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(216, 180, 90, 0.12), rgba(124, 140, 255, 0.08));
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.item-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.item-desc {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 24px;
+}
+
+.item-meta {
+  margin-top: 10px;
+}
+
+.dev-badge {
+  font-size: 11px;
+  color: var(--gold);
+  background: rgba(216, 180, 90, 0.1);
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(216, 180, 90, 0.25);
+}
+
+.item-delete {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  opacity: 0.5;
+}
+
+.item-delete:hover {
+  opacity: 1;
+}
+
+.editor {
+  flex: 1;
+  overflow-y: auto;
+  padding: 26px 32px;
+  min-width: 0;
+}
+
+.editor-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 22px;
+}
+
+.editor-head h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.editor-head p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.head-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.section-card {
+  background: rgba(29, 34, 57, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.section-icon {
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.section-title small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.total-badge {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.total-badge strong {
+  font-size: 28px;
+  color: var(--gold);
+  font-weight: 700;
+  text-shadow: 0 0 16px rgba(216, 180, 90, 0.4);
+}
+
+.total-max {
+  font-size: 12px;
+}
+
+.progress-track {
+  height: 6px;
+  background: #0d1020;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+/* 社会发展度进度条：五大理念配色融合 */
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e5484d 0%, #000000 25%, #ffffff 50%, #3b82f6 75%, #22c55e 100%);
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+.ideology-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.ideology-item {
+  background: rgba(13, 15, 28, 0.5);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.ideology-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.ideology-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-shadow: var(--glow, none);
+}
+
+/* 社会发展只读展示：政体贡献 + 科技产出 = 有效值 */
+.ideology-readonly .ideology-head {
+  margin-bottom: 10px;
+}
+
+.ideology-values {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ideology-values .polity-value {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.ideology-values .bonus-value {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ideology-values .effective-value {
+  color: var(--accent);
+  font-size: 16px;
+  text-shadow: var(--glow, none);
+}
+
+.readonly-track {
+  display: flex;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0d1020;
+}
+
+.readonly-polity {
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.readonly-bonus {
+  height: 100%;
+}
+
+.readonly-alliance {
+  height: 100%;
+  background: repeating-linear-gradient(135deg, #d8b45a, #d8b45a 4px, #8a6d2f 4px, #8a6d2f 8px);
+}
+
+.readonly-foot {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* 社会发展：理念数值来源明细 */
+.source-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 5px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.source-part {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.source-part b {
+  font-weight: 600;
+}
+
+.source-polity b {
+  color: var(--text);
+}
+
+.source-value b {
+  color: var(--gold);
+}
+
+.source-tech b {
+  color: #8bb9ff;
+}
+
+.source-alliance b {
+  color: #d8b45a;
+}
+
+.source-op {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.development-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.development-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 6px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.legend-swatch.polity {
+  background: rgba(154, 163, 199, 0.6);
+}
+
+.legend-swatch.value {
+  background: var(--gold);
+}
+
+.legend-swatch.tech {
+  background: linear-gradient(90deg, #e5484d, #000, #fff, #3b82f6, #22c55e);
+}
+
+.legend-swatch.alliance {
+  background: repeating-linear-gradient(135deg, #d8b45a, #d8b45a 3px, #8a6d2f 3px, #8a6d2f 6px);
+}
+
+.readonly-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* 社会发展：五维图 + 五项有效理念 */
+.development-layout {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.radar-panel {
+  flex: 0 0 300px;
+  text-align: center;
+}
+
+.radar-svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  overflow: visible;
+}
+
+.radar-grid polygon {
+  fill: none;
+  stroke: rgba(42, 49, 80, 0.9);
+  stroke-width: 1;
+}
+
+.radar-grid line {
+  stroke: rgba(42, 49, 80, 0.75);
+  stroke-width: 1;
+}
+
+.radar-grid .radar-zero {
+  stroke: rgba(216, 180, 90, 0.45);
+  stroke-dasharray: 4 4;
+}
+
+.radar-area {
+  fill: rgba(216, 180, 90, 0.18);
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.radar-label {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.radar-caption {
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.development-values {
+  flex: 1;
+  min-width: 0;
+}
+
+.development-values .ideology-item {
+  padding: 10px 12px;
+}
+
+.development-values .ideology-head {
+  margin-bottom: 8px;
+}
+
+.development-values .effective-value {
+  font-size: 15px;
+}
+
+.development-values .readonly-polity {
+  background: rgba(154, 163, 199, 0.85);
+}
+
+.development-values .readonly-value {
+  height: 100%;
+  background: var(--gold);
+}
+
+@media (max-width: 1400px) {
+  .development-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .radar-panel {
+    flex: auto;
+  }
+}
+
+/* Element Plus 暗色主题微调 */
+.el-form-item__label {
+  color: var(--text) !important;
+}
+
+/* 单位编辑台：固定标签宽度，括号说明改为小字提示，避免长文案挤动控件 */
+.unit-editor-form .el-form-item {
+  margin-bottom: 14px;
+}
+.unit-editor-form .el-form-item__label {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  height: auto;
+  min-height: 32px;
+  line-height: 1.2;
+  padding: 3px 10px 3px 0;
+}
+.unit-editor-form .el-form-item__content {
+  min-width: 0;
+}
+.faction-unit-section .el-form--label-top .el-form-item__label {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  height: auto;
+}
+.field-label-hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.source-note .field-label-hint {
+  display: inline;
+  margin: 0 0 0 6px;
+}
+
+.el-input__wrapper,
+.el-textarea__inner {
+  background-color: rgba(13, 15, 28, 0.6) !important;
+}
+
+/* 世界地图目录管理弹层 */
+.catalog-drawer,
+.catalog-dialog {
+  background: var(--panel) !important;
+}
+.catalog-drawer .el-drawer__header,
+.catalog-dialog .el-dialog__header,
+.catalog-dialog .el-dialog__title,
+.catalog-dialog .el-dialog__body {
+  color: var(--text);
+}
+.catalog-drawer .el-drawer__body {
+  color: var(--text);
+  padding-top: 0;
+}
+.catalog-drawer .el-tabs__item {
+  color: var(--muted);
+}
+.catalog-drawer .el-tabs__item.is-active {
+  color: var(--gold);
+}
+.catalog-dialog .el-select__wrapper,
+.catalog-dialog .el-input__wrapper,
+.catalog-dialog .el-textarea__inner {
+  background-color: rgba(13, 15, 28, 0.6) !important;
+}
+
+@media (max-width: 1100px) {
+  .ideology-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==================== 全局导航 ==================== */
+.root-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.global-nav {
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  background: #0b0d18;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-title {
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  margin-left: 48px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.15s;
+}
+
+.nav-btn:hover {
+  color: var(--text);
+}
+
+.nav-btn.active {
+  color: var(--gold);
+  border-color: rgba(216, 180, 90, 0.4);
+  background: rgba(216, 180, 90, 0.08);
+}
+
+.global-view {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 阵营编辑中的政体字段（点击打开 DAG 图谱弹窗） */
+.polity-field {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: rgba(13, 15, 28, 0.6);
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.polity-field:hover {
+  border-color: var(--gold);
+  background: rgba(216, 180, 90, 0.06);
+}
+
+.polity-field-name {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.polity-field-placeholder {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.polity-field-icon {
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+/* DAG 选择弹窗 */
+.polity-picker-dialog .el-dialog__body {
+  padding: 0 16px;
+}
+
+.picker-canvas {
+  height: 58vh;
+  min-height: 380px;
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(13, 15, 28, 0.5);
+}
+
+.picker-node {
+  cursor: pointer;
+}
+
+.picker-node.selected {
+  background: #232949;
+  box-shadow: 0 0 0 3px rgba(216, 180, 90, 0.35), 0 8px 20px rgba(0, 0, 0, 0.5), var(--node-glow, none);
+}
+
+.picker-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.picker-tip {
+  margin-right: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legacy-hint {
+  font-size: 11px;
+  color: var(--gold);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* ==================== 政体编辑（DAG 工坊） ==================== */
+.polity-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.polity-header {
+  padding: 22px 32px 0;
+}
+
+.polity-header h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.polity-header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.polity-tabs {
+  padding: 0 32px;
+}
+
+.polity-tabs .el-tabs__item {
+  color: var(--muted);
+}
+
+.polity-tabs .el-tabs__item.is-active {
+  color: var(--gold);
+}
+
+.polity-tabs .el-tabs__active-bar {
+  background-color: var(--gold);
+}
+
+.polity-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding: 0 32px 26px;
+  gap: 20px;
+}
+
+.graph-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(13, 15, 28, 0.5);
+}
+
+.graph-toolbar {
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(29, 34, 57, 0.7);
+}
+
+.graph-caption {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.graph-canvas {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.graph-canvas .el-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.node-editor {
+  width: 340px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(29, 34, 57, 0.7);
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.node-editor > .el-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.editor-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.form-subtitle {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 6px 0 10px;
+}
+
+.form-subtitle small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.ideology-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.ideology-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.row-label {
+  width: 28px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.row-slider {
+  flex: 1;
+  --el-slider-main-bg-color: var(--row-accent);
+}
+
+.row-slider .el-slider__bar {
+  background-color: var(--row-accent);
+  box-shadow: var(--row-glow, none);
+}
+
+.row-slider .el-slider__button {
+  border-color: var(--row-accent);
+  box-shadow: var(--row-glow, none);
+}
+
+.row-num {
+  width: 62px;
+  flex-shrink: 0;
+}
+
+.pre-item {
+  margin-top: 4px;
+}
+
+.pre-select {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* DAG 节点卡片 */
+.polity-node {
+  width: 190px;
+  padding: 10px 12px;
+  background: #1a1f36;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), var(--node-glow, none);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.polity-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), var(--node-glow, none);
+}
+
+.node-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node-ideology {
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.tech-node .node-name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 2px;
+  text-align: center;
+}
+
+.tech-node .node-era {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 6px;
+  opacity: 0.9;
+}
+
+.node-values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vue Flow 暗色适配 */
+.vue-flow__node {
+  color: var(--text);
+}
+
+.vue-flow__attribution {
+  display: none;
+}
+
+.vue-flow__controls-button {
+  background: #1d2239;
+  border-bottom: 1px solid var(--border);
+  fill: #e8eaf5;
+}
+
+.vue-flow__controls-button:hover {
+  background: #2a3150;
+}
+
+.vue-flow__minimap {
+  background: #161a2e;
+}
+
+/* ==================== 科技树模块 ==================== */
+.tech-header-tip {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(29, 34, 57, 0.6);
+}
+
+.tech-header-tip strong {
+  color: var(--gold);
+  font-size: 16px;
+}
+
+.node-limit {
+  margin-top: 5px;
+  font-size: 10px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.effect-total {
+  float: right;
+  font-size: 12px;
+  font-weight: 600;
+  color: #22c55e;
+}
+
+.effect-total.invalid {
+  color: #e5484d;
+}
+
+.tech-limits {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.limit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.limit-row .row-label {
+  width: 28px;
+}
+
+.limit-input {
+  flex: 1;
+  width: 0;
+}
+
+/* ==================== 阵营页科技树区块 & 选择弹窗 ==================== */
+.tech-summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+}
+
+.tech-effective {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+}
+
+.effective-cell {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 6px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(15, 18, 34, 0.5);
+}
+
+.effective-label {
+  display: block;
+  font-size: 11px;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.effective-cell strong {
+  font-size: 18px;
+}
+
+.effective-cell small {
+  margin-left: 3px;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.tech-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.tech-hint {
+  max-width: 210px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.selected-techs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.selected-tech-label {
+  margin-right: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tech-error {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #e5484d;
+}
+
+.tech-picker-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.effective-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(15, 18, 34, 0.5);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.effective-preview .preview-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.effective-preview small {
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.picker-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.picker-actions .picker-tip {
+  margin-right: auto;
+}
+
+.tech-picker-node .node-status {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.tech-picker-node.selected .node-status {
+  color: var(--gold);
+}
+
+.tech-picker-node.locked {
+  opacity: 0.55;
+}
+
+.tech-picker-node .lock-reason {
+  margin-top: 2px;
+  font-size: 9px;
+  line-height: 1.2;
+  color: #e5484d;
+  text-align: center;
+}
+
+/* 政体选择弹窗：时代标签与受限制节点 */
+.polity-picker-dialog .picker-node .node-era {
+  font-size: 10px;
+  font-weight: 600;
+  color: #a8895c;
+  text-align: center;
+  margin-bottom: 3px;
+}
+
+.polity-picker-dialog .picker-node.locked {
+  opacity: 0.55;
+}
+
+/* ============================================
+   价值观模块
+   ============================================ */
+
+.value-category {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid #3b82f6;
+  border-radius: 10px;
+  font-size: 10px;
+  color: #7db0ff;
+  vertical-align: middle;
+}
+
+.value-category.specific {
+  border-color: #d8b45a;
+  color: #d8b45a;
+}
+
+.value-disabled {
+  margin-left: auto;
+  font-size: 10px;
+  color: #e5484d;
+}
+
+.value-switch {
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.value-scale-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.value-scale-card {
+  padding: 12px 14px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(13, 15, 28, 0.5);
+}
+
+.value-scale-card.invalid {
+  border-color: rgba(229, 72, 77, 0.65);
+}
+
+.value-scale-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.value-scale-index {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(216, 180, 90, 0.15);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.value-scale-name-input {
+  flex: 1;
+}
+
+.value-scale-code {
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.value-scale-inputs,
+.value-preset-inputs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.value-scale-inputs label,
+.value-preset-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--accent);
+  text-shadow: var(--glow);
+  text-align: center;
+}
+
+/* 五档尺度紧凑数字框：关闭步进按钮后收窄内边距，保证 -10~10 的数值完整可见 */
+.value-scale-inputs .el-input-number {
+  width: 100%;
+}
+
+.value-scale-inputs .el-input-number .el-input__wrapper {
+  padding: 1px 4px;
+}
+
+.value-scale-inputs .el-input-number .el-input__inner {
+  padding: 0;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.value-scale-foot,
+.value-preset-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.value-scale-foot strong,
+.value-preset-foot strong {
+  font-size: 14px;
+}
+
+.valid {
+  color: #22c55e !important;
+}
+
+.invalid {
+  color: #e5484d !important;
+}
+
+.value-preset {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(13, 15, 28, 0.55);
+}
+
+.value-preset-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.value-preset-title small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* 阵营页价值观区块 */
+.values-layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.values-chosen {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.value-chosen-row {
+  display: grid;
+  grid-template-columns: 150px 130px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: rgba(15, 18, 34, 0.5);
+  font-size: 12px;
+}
+
+.value-chosen-axis {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.value-chosen-option {
+  color: var(--gold);
+}
+
+.value-chosen-effects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+}
+
+.values-actions {
+  width: 170px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.values-ideology-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.values-ideology-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(13, 15, 28, 0.5);
+  border-top: 2px solid var(--accent);
+}
+
+.values-ideology-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.values-ideology-base,
+.values-ideology-total {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.values-ideology-cell strong {
+  font-size: 14px;
+}
+
+/* 价值观选择弹窗 */
+.value-picker-dialog .el-dialog__body {
+  padding: 0 18px 12px;
+}
+
+.vp-body {
+  max-height: 68vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.vp-intro {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(216, 180, 90, 0.35);
+  border-radius: 8px;
+  background: rgba(216, 180, 90, 0.07);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.vp-intro strong {
+  flex-shrink: 0;
+  color: #e5484d;
+}
+
+.vp-intro strong.done {
+  color: #22c55e;
+}
+
+.vp-group {
+  margin-bottom: 16px;
+}
+
+.vp-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.vp-group-title small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.vp-axis-card {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(13, 15, 28, 0.45);
+}
+
+.vp-axis-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.vp-axis-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.vp-axis-desc {
+  font-size: 11px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vp-scale-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.vp-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 66px;
+  padding: 8px 6px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: rgba(29, 34, 57, 0.6);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.vp-scale:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.vp-scale.active {
+  border-color: var(--gold);
+  background: rgba(216, 180, 90, 0.16);
+  box-shadow: 0 0 0 1px rgba(216, 180, 90, 0.25) inset;
+}
+
+.vp-scale-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.vp-scale.active .vp-scale-name {
+  color: var(--gold);
+}
+
+.vp-scale-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.vp-zero {
+  color: var(--muted);
+}
+
+.vp-summary {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(29, 34, 57, 0.5);
+}
+
+.vp-summary-title {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.vp-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.vp-summary-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent, var(--border));
+  border-radius: 7px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.vp-summary-cell strong {
+  font-size: 15px;
+}
+
+.vp-summary-total {
+  --accent: var(--gold);
+}
+
+/* 价值观编辑页：五档尺度说明 */
+.value-scale-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 4px 0 12px;
+  padding: 9px 12px;
+  border: 1px solid rgba(216, 180, 90, 0.3);
+  border-radius: 8px;
+  background: rgba(216, 180, 90, 0.06);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.value-scale-legend strong {
+  color: var(--gold);
+}
+
+.value-scale-level {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.value-scale-card.level-极端 .value-scale-level {
+  border-color: #e5484d;
+  color: #e5484d;
+}
+
+.value-scale-card.level-中立 .value-scale-level {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.value-scale-explain {
+  margin-bottom: 10px;
+}
+
+.value-save-btn {
+  margin-left: 6px;
+}
+
+/* 阵营页：价值观轴两列卡片（左一条 / 右一条），卡内五档从左到右展开 */
+.values-scale-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  padding: 8px 10px;
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: rgba(15, 18, 34, 0.55);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.values-scale-legend strong {
+  color: var(--gold);
+}
+
+.value-axis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.value-axis-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(13, 15, 28, 0.45);
+  overflow: hidden;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.value-axis-card:hover {
+  border-color: rgba(216, 180, 90, 0.5);
+}
+
+.value-axis-card.chosen {
+  border-color: rgba(216, 180, 90, 0.75);
+  background: rgba(216, 180, 90, 0.05);
+}
+
+.vac-head {
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.vac-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vac-title strong {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.va-tag {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border: 1px solid #3b82f6;
+  border-radius: 10px;
+  font-size: 9px;
+  color: #7db0ff;
+  white-space: nowrap;
+}
+
+.va-tag.specific {
+  border-color: #d8b45a;
+  color: #d8b45a;
+}
+
+.va-tag.era-tag {
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.va-tag.era-tag.locked {
+  border-color: #e5484d;
+  color: #e5484d;
+}
+
+.vac-desc {
+  margin: 5px 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.vac-direction {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.vac-direction span:nth-child(2) {
+  color: var(--gold);
+}
+
+.vac-scales {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px;
+}
+
+.vac-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 6px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: rgba(29, 34, 57, 0.5);
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.vac-scale:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.vac-scale.active {
+  border-color: var(--gold);
+  background: rgba(216, 180, 90, 0.14);
+  box-shadow: 0 0 0 1px rgba(216, 180, 90, 0.25) inset;
+}
+
+/* 主流/官方文化尺度约束：越界档位保留占位但不可选 */
+.vac-scale.locked {
+  opacity: 0.34;
+  filter: grayscale(0.75);
+  cursor: not-allowed;
+}
+.vac-scale.locked:hover {
+  border-color: var(--border);
+  transform: none;
+}
+.vac-scale.locked.active {
+  border-color: #e5484d;
+  background: rgba(229, 72, 77, 0.14);
+}
+
+.vac-restriction {
+  margin: 4px 0 0;
+  font-size: 9px;
+  line-height: 1.5;
+  color: #d8b45a;
+}
+
+.vac-scale-level {
+  align-self: center;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 9px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.vac-scale-level.extreme {
+  border-color: #e5484d;
+  color: #e5484d;
+}
+
+.vac-scale-level.neutral {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.vac-scale-name {
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vac-scale-effects {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+.vac-scale-bar {
+  height: 3px;
+  margin-top: auto;
+  border-radius: 3px;
+  background: rgba(42, 49, 80, 0.8);
+  overflow: hidden;
+}
+
+.vac-scale-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(216, 180, 90, 0.35), var(--gold));
+}
+
+.vac-explain {
+  margin-top: auto;
+  padding: 8px 12px;
+  border-top: 1px dashed var(--border);
+  background: rgba(15, 18, 34, 0.4);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.vac-explain-label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.vac-explain-text {
+  color: var(--muted);
+}
+
+.vac-effect-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vac-effect-title {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.vac-effect {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .values-ideology-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .vp-scale-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .vp-summary-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .value-axis-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vac-scales {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 统一自动保存状态：四个编辑页共用 */
+.autosave-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.autosave-state i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.autosave-state.saved {
+  color: #6bc98a;
+  border-color: rgba(107, 201, 138, 0.45);
+}
+
+.autosave-state.saved i {
+  background: #6bc98a;
+  box-shadow: 0 0 6px rgba(107, 201, 138, 0.6);
+}
+
+.autosave-state.saving {
+  color: var(--gold);
+  border-color: rgba(216, 180, 90, 0.5);
+}
+
+.autosave-state.saving i {
+  background: var(--gold);
+  animation: autosave-pulse 1s infinite ease-in-out;
+}
+
+.autosave-state.invalid {
+  color: #e5a13a;
+  border-color: rgba(229, 161, 58, 0.5);
+}
+
+.autosave-state.invalid i {
+  background: #e5a13a;
+}
+
+.autosave-state.error {
+  color: #e5484d;
+  border-color: rgba(229, 72, 77, 0.5);
+}
+
+.autosave-state.error i {
+  background: #e5484d;
+}
+
+@keyframes autosave-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.title-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.value-save-state {
+  margin-left: 6px;
+}
+
+.scale-autosave-hint {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.scale-autosave-hint.saved { color: #6bc98a; }
+.scale-autosave-hint.saving { color: var(--gold); }
+.scale-autosave-hint.invalid,
+.scale-autosave-hint.error { color: #e5484d; }

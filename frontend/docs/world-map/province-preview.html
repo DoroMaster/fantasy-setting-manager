@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>世界地图 · 行省编辑预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Microsoft YaHei", sans-serif; background: #121626; color: #e9e5d8; }
+  .app { height: 100vh; display: flex; flex-direction: column; }
+  header { height: 48px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 18px;
+    background: #1c2034; border-bottom: 1px solid #343a55; }
+  header b { color: #e9c878; font-size: 15px; }
+  header span { color: #9aa0b5; font-size: 12px; }
+  .body { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px minmax(0,1fr) 220px; }
+  aside { min-width: 0; overflow: auto; padding: 12px; background: #1c2034; font-size: 12px; }
+  .left { border-right: 1px solid #343a55; }
+  .right { border-left: 1px solid #343a55; }
+  h3 { margin: 14px 0 8px; font-size: 12px; font-weight: 500; color: #e9c878; letter-spacing: 1px; }
+  h3:first-child { margin-top: 0; }
+  button { border: 1px solid #3c4260; background: #262c45; color: #e9e5d8; border-radius: 5px;
+    padding: 5px 9px; font-size: 11px; cursor: pointer; }
+  button:hover { border-color: #d8b45a; }
+  button.on { border-color: #d8b45a; background: rgba(216,180,90,.16); color: #f4dc9a; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .hint { color: #9096ad; font-size: 11px; line-height: 1.6; margin-top: 8px; }
+  .province { display: flex; align-items: center; gap: 7px; width: 100%; padding: 6px 7px; margin-bottom: 4px; text-align: left; }
+  .province i { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+  .province span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .province em { font-style: normal; color: #d8b45a; font-size: 11px; }
+  label { display: block; margin-bottom: 8px; color: #9aa0b5; font-size: 11px; }
+  input[type=text], select, textarea { width: 100%; margin-top: 4px; padding: 5px 7px; border: 1px solid #3c4260;
+    border-radius: 4px; background: #262c45; color: #e9e5d8; font-size: 11px; }
+  input[type=color] { width: 100%; height: 28px; margin-top: 4px; border: 1px solid #3c4260; background: #262c45; }
+  textarea { height: 48px; resize: vertical; }
+  .stat { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #343a55; color: #b9bccd; }
+  .stat b { color: #f0e6c8; font-weight: 400; }
+  main { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #ded3bd; }
+  .bar { height: 36px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+    background: #1c2034; border-bottom: 1px solid #343a55; font-size: 11px; color: #9aa0b5; }
+  .bar label { margin: 0; display: inline-flex; align-items: center; gap: 5px; }
+  .bar #hoverText { margin-left: auto; color: #e9e5d8; }
+  #wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  #tooltip { position: absolute; pointer-events: none; display: none; padding: 5px 8px; border-radius: 5px;
+    background: rgba(20,24,40,.94); border: 1px solid #d8b45a; color: #f5f0e4; font-size: 11px; white-space: nowrap; }
+  .status { height: 28px; flex: none; display: flex; align-items: center; padding: 0 10px; font-size: 11px;
+    color: #7d6b4e; background: #efe6d2; border-top: 1px solid #c9bda5; }
+  .tile-line { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #343a55; }
+  .tile-line span:first-child { color: #9aa0b5; }
+  .chip { display: inline-block; padding: 2px 6px; margin: 2px 2px 0 0; border-radius: 9px;
+    background: #262c45; border: 1px solid #3c4260; }
+  .legend { display: flex; align-items: center; gap: 6px; padding: 2px 0; color: #b9bccd; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header><b>世界地图 · 行省编辑预览</b><span>选中行省 → 选「划入 / 移出」→ 在画布拖动；所有操作仅在本地演示，不写数据库</span></header>
+  <div class="body">
+    <aside class="left">
+      <h3>行省列表</h3>
+      <button id="newProvince">+ 新建行省</button>
+      <div id="provinceList" style="margin-top:8px"></div>
+      <h3>成员笔刷</h3>
+      <div class="row">
+        <button id="modeAdd" class="on">划入</button>
+        <button id="modeRemove">移出</button>
+        <button id="brushRadius">半径 1 格</button>
+      </div>
+      <div class="hint">划入会自动从原行省移出；一个地块至多属于一个行省。</div>
+      <h3>行省属性</h3>
+      <label>名称<input id="pName" type="text" /></label>
+      <label>类型<select id="pType"><option value="PROVINCE">行省</option><option value="CAPITAL">王都直辖</option><option value="AUTONOMY">自治区</option><option value="COLONY">海外领地</option><option value="FRONTIER">边疆</option></select></label>
+      <label>颜色<input id="pColor" type="color" /></label>
+      <label>所属阵营<select id="pFaction"><option value="">未指定</option><option>潮汐同盟</option><option>苍岭议会</option><option>赤原王庭</option><option>自由城邦</option></select></label>
+      <label>说明<textarea id="pDesc"></textarea></label>
+      <h3>行省统计</h3>
+      <div id="provinceStats"></div>
+    </aside>
+    <main>
+      <div class="bar">
+        <button id="zoomIn">＋</button><button id="zoomOut">－</button><button id="fit">适配</button>
+        <label><input id="showProvince" type="checkbox" checked /> 显示行省</label>
+        <span id="zoomText">100%</span>
+        <span id="hoverText">悬停地块查看归属</span>
+      </div>
+      <div id="wrap"><canvas id="cv"></canvas><div id="tooltip"></div></div>
+      <div class="status" id="status">演示数据由盖亚世界 180 × 94 地块按固定种子划分；切换显示行省不影响地块本身。</div>
+    </main>
+    <aside class="right">
+      <h3>地块详情</h3>
+      <div id="tileInfo" class="hint">点击任意地块查看。</div>
+      <h3>图例</h3>
+      <div id="legend"></div>
+      <div class="hint">半透明底色 = 行省着色；粗边 = 行省边界；深色标签 = 行省名称与地块数。</div>
+    </aside>
+  </div>
+</div>
+<script src="gaia-hex-data.js"></script>
+<script>
+(function () {
+  var D = window.GAIA_HEX_DATA;
+  var B64 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  var COLS = D.cols, ROWS = D.rows, N = COLS * ROWS;
+  var R = 5.6, W = Math.sqrt(3) * R * (COLS + 0.5), H = 1.5 * R * (ROWS - 1) + 2 * R;
+  var terrainCode = D.terrains.map(function (t) { return t.code; });
+  var terrainColor = {}; D.terrains.forEach(function (t) { terrainColor[t.code] = t.color; });
+  var landformCode = D.landforms.map(function (l) { return l.code; });
+  var resByCode = {}; D.resources.forEach(function (r) { resByCode[r.code] = r; });
+  var terrain = new Uint8Array(N), landform = new Int8Array(N), rmask = new Uint16Array(N);
+  for (var i = 0; i < N; i++) {
+    terrain[i] = B64.indexOf(D.terrain.charAt(i));
+    var lf = D.landform.charAt(i);
+    landform[i] = lf === '-' ? -1 : B64.indexOf(lf);
+    var m = 0;
+    for (var k = 0; k < 3; k++) m |= B64.indexOf(D.resourceMask.charAt(i * 3 + k)) << (12 - 6 * k);
+    rmask[i] = m;
+  }
+
+  var names = ['苍岭行省','赤原行省','银湾行省','暮森行省','铜丘行省','雪冠行省','曜石行省',
+    '长河行省','霜原行省','翠泽行省','焦土行省','风蚀行省','幽沼行省','龙脊行省'];
+  var colors = ['#c98b3f','#b4543f','#5c8fa8','#4f7a4a','#a97c46','#9fb4c4','#6f5b78',
+    '#427f8c','#8fa8a4','#6b945c','#9c6a3e','#b9a06a','#64795a','#8d5f57'];
+  var provinces = [], provinceOf = new Int16Array(N), seeds = [];
+  var rngState = 20261126;
+  function rnd() { rngState = (rngState * 1664525 + 1013904223) >>> 0; return rngState / 4294967296; }
+  function axial(col, row) { return [col - (row - (row & 1)) / 2, row]; }
+  function hexDist(a, b) {
+    var x = axial(a[0], a[1]), y = axial(b[0], b[1]), dq = x[0] - y[0], dr = x[1] - y[1];
+    return (Math.abs(dq) + Math.abs(dr) + Math.abs(dq + dr)) / 2;
+  }
+  function cellOf(i) { return [i % COLS, Math.floor(i / COLS)]; }
+  (function assignProvinces() {
+    var land = [];
+    var OCEAN_TYPES = { COAST: 1, DEEP_SEA: 1, TRENCH: 1, MID_OCEAN_RIDGE: 1 };
+    for (var i = 0; i < N; i++) if (!OCEAN_TYPES[terrainCode[terrain[i]]]) land.push(i);
+    for (var s = land.length - 1; s > 0; s--) { var j = Math.floor(rnd() * (s + 1)), t = land[s]; land[s] = land[j]; land[j] = t; }
+    for (var n = 0; n < land.length && seeds.length < names.length; n++) {
+      var c = cellOf(land[n]), far = true;
+      for (var q = 0; q < seeds.length; q++) if (hexDist(c, cellOf(seeds[q])) < 13) { far = false; break; }
+      if (far) seeds.push(land[n]);
+    }
+    for (var a = 0; a < N; a++) provinceOf[a] = -1;
+    for (var b = 0; b < land.length; b++) {
+      var cell = cellOf(land[b]), best = -1, bestD = 1e9;
+      for (var p = 0; p < seeds.length; p++) {
+        var d = hexDist(cell, cellOf(seeds[p]));
+        if (d < bestD) { best = p; bestD = d; }
+      }
+      provinceOf[land[b]] = best;
+    }
+    names.forEach(function (name, k) {
+      provinces.push({ id: k + 1, name: name, color: colors[k], type: k === 2 ? 'COLONY' : 'PROVINCE',
+        faction: k === 2 ? '潮汐同盟' : '', desc: '', center: cellOf(seeds[k]) });
+    });
+  })();
+
+  var off = document.createElement('canvas');
+  off.width = Math.ceil(W) + 2; off.height = Math.ceil(H) + 2;
+  var octx = off.getContext('2d');
+  var canvas = document.getElementById('cv'), ctx = canvas.getContext('2d');
+  var wrap = document.getElementById('wrap'), tooltip = document.getElementById('tooltip');
+  var view = { zoom: 1, tx: 0, ty: 0 };
+  var active = 2, brushMode = 'add', radius = 1, showProvince = true;
+  var hover = null, selected = null, painting = false, panning = false, panStart = null;
+
+  function center(col, row) { return [Math.sqrt(3) * R * (col + 0.5 * (row & 1)), 1.5 * R * row]; }
+  function corners(cx, cy) {
+    var pts = [];
+    for (var i = 0; i < 6; i++) { var a = (-90 + 60 * i) * Math.PI / 180; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+    return pts;
+  }
+  function polygon(c, pts) { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.closePath(); }
+  function rgba(hex, alpha) {
+    var v = hex.replace('#', '');
+    return 'rgba(' + parseInt(v.substr(0,2),16) + ',' + parseInt(v.substr(2,2),16) + ',' + parseInt(v.substr(4,2),16) + ',' + alpha + ')';
+  }
+  function neighborEdges(col, row) {
+    var odd = row & 1;
+    var d = odd
+      ? [[0,-1,5,0],[1,-1,0,1],[-1,0,4,5],[1,0,1,2],[0,1,3,4],[1,1,2,3]]
+      : [[-1,-1,5,0],[0,-1,0,1],[-1,0,4,5],[1,0,1,2],[-1,1,3,4],[0,1,2,3]];
+    return d;
+  }
+  function drawTile(c, col, row) {
+    var i = row * COLS + col, p = center(col, row), pts = corners(p[0], p[1]);
+    polygon(c, pts);
+    c.fillStyle = terrainColor[terrainCode[terrain[i]]] || '#ccc';
+    c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 0.6; c.stroke();
+    var pid = provinceOf[i];
+    if (showProvince && pid >= 0) { polygon(c, pts); c.fillStyle = rgba(provinces[pid].color, 0.30); c.fill(); }
+    var lf = landform[i] >= 0 ? landformCode[landform[i]] : null;
+    if (lf === 'FOREST' || lf === 'RAINFOREST' || lf === 'WOODLAND') {
+      c.fillStyle = lf === 'RAINFOREST' ? '#2f6135' : '#4f7a4a';
+      c.beginPath(); c.arc(p[0], p[1] - 1, 1.7, 0, Math.PI * 2); c.fill();
+    } else if (lf === 'SNOWCAP' || lf === 'GLACIER') {
+      c.fillStyle = '#f6f8f8'; c.fillRect(p[0] - 2, p[1] - 2, 4, 3);
+    }
+    var n = 0;
+    for (var k = 0; k < D.resources.length && n < 3; k++) {
+      if (!(rmask[i] & (1 << k))) continue;
+      c.beginPath(); c.arc(p[0] + (n - 1) * 3.2, p[1] + R * 0.52, 1.5, 0, Math.PI * 2);
+      c.fillStyle = D.resources[k].color; c.fill(); n++;
+    }
+  }
+  function drawBorders(c, range) {
+    var r0 = range ? range[0] : 0, r1 = range ? range[1] : ROWS - 1;
+    var c0 = range ? range[2] : 0, c1 = range ? range[3] : COLS - 1;
+    for (var row = r0; row <= r1; row++) for (var col = c0; col <= c1; col++) {
+      var pid = provinceOf[row * COLS + col];
+      if (pid < 0) continue;
+      var p = center(col, row), pts = corners(p[0], p[1]);
+      neighborEdges(col, row).forEach(function (e) {
+        var nc = col + e[0], nr = row + e[1];
+        if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) return;
+        if (provinceOf[nr * COLS + nc] === pid) return;
+        c.beginPath(); c.moveTo(pts[e[2]][0], pts[e[2]][1]); c.lineTo(pts[e[3]][0], pts[e[3]][1]);
+        c.strokeStyle = provinces[pid].color; c.lineWidth = 2; c.stroke();
+      });
+    }
+  }
+  function drawLabels(c, range) {
+    if (!showProvince) return;
+    c.font = '11px "Microsoft YaHei", sans-serif'; c.textBaseline = 'middle';
+    provinces.forEach(function (prov, k) {
+      var cell = prov.center, p = center(cell[0], cell[1]);
+      var text = prov.name + ' · ' + prov.tileCount, w = c.measureText(text).width + 14;
+      c.fillStyle = '#2f2419'; c.fillRect(p[0] - w / 2, p[1] - 10, w, 19);
+      c.strokeStyle = prov.color; c.lineWidth = 1.5; c.strokeRect(p[0] - w / 2, p[1] - 10, w, 19);
+      c.fillStyle = '#fff6e5'; c.fillText(text, p[0] - w / 2 + 7, p[1]);
+    });
+  }
+  function redrawAll() {
+    recount();
+    octx.clearRect(0, 0, off.width, off.height);
+    octx.fillStyle = '#ded3bd'; octx.fillRect(0, 0, off.width, off.height);
+    for (var row = 0; row < ROWS; row++) for (var col = 0; col < COLS; col++) drawTile(octx, col, row);
+    drawBorders(octx, null); drawLabels(octx, null);
+    render(); refreshProvinceList(); refreshStats(); refreshLegend();
+  }
+  function repaint(cells) {
+    var minR = ROWS, maxR = 0, minC = COLS, maxC = 0;
+    cells.forEach(function (cell) { minR = Math.min(minR, cell[1]); maxR = Math.max(maxR, cell[1]); minC = Math.min(minC, cell[0]); maxC = Math.max(maxC, cell[0]); });
+    var r0 = Math.max(0, minR - 2), r1 = Math.min(ROWS - 1, maxR + 2), c0 = Math.max(0, minC - 2), c1 = Math.min(COLS - 1, maxC + 2);
+    var a = center(c0, r0), b = center(c1, r1);
+    var x0 = Math.max(0, a[0] - R * 1.5), x1 = Math.min(off.width, b[0] + R * 1.5);
+    var y0 = Math.max(0, a[1] - R * 1.5), y1 = Math.min(off.height, b[1] + R * 1.5);
+    octx.clearRect(x0, y0, x1 - x0, y1 - y0);
+    octx.fillStyle = '#ded3bd'; octx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    for (var row = r0; row <= r1; row++) for (var col = c0; col <= c1; col++) {
+      var p = center(col, row);
+      if (p[0] + R < x0 || p[0] - R > x1 || p[1] + R < y0 || p[1] - R > y1) continue;
+      drawTile(octx, col, row);
+    }
+    drawBorders(octx, [r0, r1, c0, c1]);
+    drawLabels(octx, null);
+    render(); refreshProvinceList(); refreshStats();
+  }
+  function render() {
+    var dpr = window.devicePixelRatio || 1;
+    var w = canvas.width / dpr, h = canvas.height / dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#ded3bd'; ctx.fillRect(0, 0, w, h);
+    ctx.setTransform(dpr * view.zoom, 0, 0, dpr * view.zoom, dpr * view.tx, dpr * view.ty);
+    ctx.drawImage(off, 0, 0);
+    [[selected, '#d8b45a', 2.4], [hover, '#2f6f79', 2]].forEach(function (m) {
+      if (!m[0]) return;
+      var p = center(m[0][0], m[0][1]), pts = corners(p[0], p[1]);
+      polygon(ctx, pts); ctx.strokeStyle = m[1]; ctx.lineWidth = m[2] / view.zoom; ctx.stroke();
+    });
+    document.getElementById('zoomText').textContent = Math.round(view.zoom * 100) + '%';
+  }
+  function resize() {
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.round(wrap.clientWidth * dpr));
+    canvas.height = Math.max(1, Math.round(wrap.clientHeight * dpr));
+    render();
+  }
+  function fit() {
+    view.zoom = Math.min((wrap.clientWidth - 24) / W, (wrap.clientHeight - 24) / H);
+    view.tx = (wrap.clientWidth - W * view.zoom) / 2;
+    view.ty = (wrap.clientHeight - H * view.zoom) / 2;
+    render();
+  }
+  function zoomAt(sx, sy, factor) {
+    var wx = (sx - view.tx) / view.zoom, wy = (sy - view.ty) / view.zoom;
+    view.zoom = Math.min(4, Math.max(0.1, view.zoom * factor));
+    view.tx = sx - wx * view.zoom; view.ty = sy - wy * view.zoom; render();
+  }
+  function pointer(e) {
+    var rect = canvas.getBoundingClientRect(), sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    return { sx: sx, sy: sy, x: (sx - view.tx) / view.zoom, y: (sy - view.ty) / view.zoom };
+  }
+  function pick(x, y) {
+    var row = Math.round(y / (1.5 * R));
+    for (var dr = -1; dr <= 1; dr++) {
+      var rr = row + dr;
+      if (rr < 0 || rr >= ROWS) continue;
+      var col = Math.round(x / (Math.sqrt(3) * R) - 0.5 * (rr & 1));
+      for (var dc = -1; dc <= 1; dc++) {
+        var cc = col + dc;
+        if (cc < 0 || cc >= COLS) continue;
+        var p = center(cc, rr);
+        if (Math.abs(p[0] - x) < R * 0.95 && Math.abs(p[1] - y) < R * 0.95) return [cc, rr];
+      }
+    }
+    return null;
+  }
+  function brushCells(cell) {
+    var out = [];
+    for (var dr = -radius; dr <= radius; dr++) for (var dc = -radius; dc <= radius; dc++) {
+      var col = cell[0] + dc, row = cell[1] + dr;
+      if (col < 0 || col >= COLS || row < 0 || row >= ROWS) continue;
+      if (hexDist(cell, [col, row]) <= radius) out.push([col, row]);
+    }
+    return out;
+  }
+  function applyBrush(cell) {
+    brushCells(cell).forEach(function (c) { provinceOf[c[1] * COLS + c[0]] = brushMode === 'add' ? active : -1; });
+    repaint(brushCells(cell));
+    document.getElementById('status').textContent = '成员调整已反映在本地画布；实际实现会在停止绘制 250ms 后批量提交。';
+  }
+  function recount() {
+    provinces.forEach(function (p) { p.tileCount = 0; });
+    for (var i = 0; i < N; i++) if (provinceOf[i] >= 0) provinces[provinceOf[i]].tileCount++;
+  }
+  function refreshProvinceList() {
+    var box = document.getElementById('provinceList'); box.innerHTML = '';
+    provinces.forEach(function (p, k) {
+      var btn = document.createElement('button');
+      btn.className = 'province' + (k === active ? ' on' : '');
+      btn.innerHTML = '<i style="background:' + p.color + '"></i><span>' + p.name + '</span><em>' + p.tileCount + ' 格</em>';
+      btn.onclick = function () { active = k; refreshProvinceList(); refreshFields(); render(); };
+      box.appendChild(btn);
+    });
+  }
+  function refreshFields() {
+    var p = provinces[active];
+    document.getElementById('pName').value = p.name;
+    document.getElementById('pType').value = p.type;
+    document.getElementById('pColor').value = p.color;
+    document.getElementById('pFaction').value = p.faction;
+    document.getElementById('pDesc').value = p.desc;
+    refreshStats();
+  }
+  function refreshStats() {
+    var p = provinces[active], terrainCount = {}, resources = 0, ocean = 0;
+    for (var i = 0; i < N; i++) {
+      if (provinceOf[i] !== active) continue;
+      var code = terrainCode[terrain[i]];
+      terrainCount[code] = (terrainCount[code] || 0) + 1;
+      if (OCEAN_TYPES[code]) ocean++;
+      for (var k = 0; k < D.resources.length; k++) if (rmask[i] & (1 << k)) resources++;
+    }
+    var top = Object.keys(terrainCount).sort(function (a, b) { return terrainCount[b] - terrainCount[a]; }).slice(0, 4);
+    var html = '<div class="stat"><span>地块数</span><b>' + p.tileCount + '</b></div>' +
+      '<div class="stat"><span>海洋地块</span><b>' + ocean + '</b></div>' +
+      '<div class="stat"><span>资源条目</span><b>' + resources + '</b></div>' +
+      '<div class="stat"><span>占陆地比例</span><b>' + (p.tileCount / 8122 * 100).toFixed(1) + '%</b></div>' +
+      '<div class="hint">主要地形：' + top.map(function (c) {
+        var t = D.terrains.filter(function (x) { return x.code === c; })[0];
+        return t.label + ' ' + terrainCount[c];
+      }).join(' · ') + '</div>';
+    document.getElementById('provinceStats').innerHTML = html;
+  }
+  function refreshLegend() {
+    var box = document.getElementById('legend'); box.innerHTML = '';
+    D.terrains.forEach(function (t) {
+      var row = document.createElement('div'); row.className = 'legend';
+      row.innerHTML = '<i style="background:' + t.color + '"></i><span>' + t.label + '</span>';
+      box.appendChild(row);
+    });
+  }
+  function tileInfo(cell) {
+    var i = cell[1] * COLS + cell[0], pid = provinceOf[i];
+    var t = D.terrains[terrain[i]], lf = landform[i] >= 0 ? D.landforms[landform[i]] : null;
+    var rs = [];
+    for (var k = 0; k < D.resources.length; k++) if (rmask[i] & (1 << k)) rs.push(D.resources[k].label);
+    return '<div class="tile-line"><span>坐标</span><span>(' + cell[0] + ', ' + cell[1] + ')</span></div>' +
+      '<div class="tile-line"><span>地形</span><span>' + t.label + '</span></div>' +
+      '<div class="tile-line"><span>地貌</span><span>' + (lf ? lf.label : '无') + '</span></div>' +
+      '<div class="tile-line"><span>所属行省</span><span>' + (pid >= 0 ? provinces[pid].name : '未划分') + '</span></div>' +
+      '<div class="hint">资源：' + (rs.length ? rs.map(function (r) { return '<span class="chip">' + r + '</span>'; }).join('') : '无') + '</div>';
+  }
+
+  document.getElementById('modeAdd').onclick = function () {
+    brushMode = 'add'; this.classList.add('on'); document.getElementById('modeRemove').classList.remove('on');
+  };
+  document.getElementById('modeRemove').onclick = function () {
+    brushMode = 'remove'; this.classList.add('on'); document.getElementById('modeAdd').classList.remove('on');
+  };
+  document.getElementById('brushRadius').onclick = function () {
+    radius = radius % 3 + 1; this.textContent = '半径 ' + radius + ' 格';
+  };
+  document.getElementById('newProvince').onclick = function () {
+    var next = provinces.length;
+    provinces.push({ id: next + 1, name: '新行省 ' + next, color: colors[next % colors.length],
+      type: 'PROVINCE', faction: '', desc: '', center: [Math.floor(COLS / 2), Math.floor(ROWS / 2)] });
+    active = provinces.length - 1; refreshProvinceList(); refreshFields(); redrawAll();
+  };
+  document.getElementById('pName').oninput = function () { provinces[active].name = this.value || '未命名行省'; redrawAll(); refreshFields(); };
+  document.getElementById('pType').onchange = function () { provinces[active].type = this.value; };
+  document.getElementById('pColor').oninput = function () { provinces[active].color = this.value; redrawAll(); refreshProvinceList(); };
+  document.getElementById('pFaction').onchange = function () { provinces[active].faction = this.value; };
+  document.getElementById('pDesc').oninput = function () { provinces[active].desc = this.value; };
+  document.getElementById('showProvince').onchange = function () { showProvince = this.checked; redrawAll(); };
+  document.getElementById('zoomIn').onclick = function () { zoomAt(viewCenter()[0], viewCenter()[1], 1.2); };
+  document.getElementById('zoomOut').onclick = function () { zoomAt(viewCenter()[0], viewCenter()[1], 1 / 1.2); };
+  document.getElementById('fit').onclick = fit;
+  function viewCenter() { return [wrap.clientWidth / 2, wrap.clientHeight / 2]; }
+
+  canvas.addEventListener('pointerdown', function (e) {
+    canvas.setPointerCapture(e.pointerId);
+    var p = pointer(e);
+    if (e.button === 2) { panning = true; panStart = { x: p.sx, y: p.sy, tx: view.tx, ty: view.ty }; return; }
+    var cell = pick(p.x, p.y);
+    if (cell) { selected = cell; painting = true; document.getElementById('tileInfo').innerHTML = tileInfo(cell); applyBrush(cell); render(); }
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    var p = pointer(e);
+    if (panning) { view.tx = panStart.tx + p.sx - panStart.x; view.ty = panStart.ty + p.sy - panStart.y; render(); return; }
+    var cell = pick(p.x, p.y);
+    if (cell) {
+      hover = cell;
+      var i = cell[1] * COLS + cell[0], pid = provinceOf[i];
+      var text = '(' + cell[0] + ', ' + cell[1] + ') ' + D.terrains[terrain[i]].label + ' · ' + (pid >= 0 ? provinces[pid].name : '未划分');
+      document.getElementById('hoverText').textContent = text;
+      tooltip.style.display = 'block'; tooltip.textContent = text;
+      tooltip.style.left = Math.min(p.sx + 12, wrap.clientWidth - 260) + 'px';
+      tooltip.style.top = Math.max(4, p.sy - 30) + 'px';
+      if (painting) applyBrush(cell);
+      render();
+    } else { tooltip.style.display = 'none'; }
+  });
+  canvas.addEventListener('pointerup', function () { painting = false; panning = false; });
+  canvas.addEventListener('pointerleave', function () { tooltip.style.display = 'none'; hover = null; render(); });
+  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  canvas.addEventListener('wheel', function (e) { e.preventDefault(); var p = pointer(e); zoomAt(p.sx, p.sy, e.deltaY < 0 ? 1.12 : 1 / 1.12); }, { passive: false });
+  window.addEventListener('resize', resize);
+
+  resize(); redrawAll(); fit(); refreshFields();
+})();
+</script>
+</body>
+</html>

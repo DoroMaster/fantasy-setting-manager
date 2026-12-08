@@ -1,0 +1,352 @@
+{
+  "terrains": [
+    {
+      "code": "COAST",
+      "label": "海岸",
+      "color": "#a4d3dd"
+    },
+    {
+      "code": "DEEP_SEA",
+      "label": "深海",
+      "color": "#7cabc4"
+    },
+    {
+      "code": "TRENCH",
+      "label": "海沟",
+      "color": "#4f6f91"
+    },
+    {
+      "code": "MID_OCEAN_RIDGE",
+      "label": "洋中脊",
+      "color": "#8fbcae"
+    },
+    {
+      "code": "LAKE",
+      "label": "湖泊",
+      "color": "#9fcddd"
+    },
+    {
+      "code": "RIVER",
+      "label": "大河",
+      "color": "#74adc9"
+    },
+    {
+      "code": "PLAIN",
+      "label": "平原",
+      "color": "#d9d99d"
+    },
+    {
+      "code": "HILL",
+      "label": "丘陵",
+      "color": "#c7b988"
+    },
+    {
+      "code": "MOUNTAIN",
+      "label": "山脉",
+      "color": "#ae9c85"
+    },
+    {
+      "code": "VOLCANO",
+      "label": "火山",
+      "color": "#a57462"
+    },
+    {
+      "code": "DESERT",
+      "label": "荒漠",
+      "color": "#e4cf93"
+    },
+    {
+      "code": "SWAMP",
+      "label": "沼泽",
+      "color": "#aebf9c"
+    },
+    {
+      "code": "ICE",
+      "label": "冰原",
+      "color": "#e7eef1"
+    },
+    { "code": "CAVERN", "label": "洞窟", "color": "#575467", "layer": "UNDERGROUND" },
+    { "code": "TUNNEL", "label": "地道", "color": "#6f6252", "layer": "UNDERGROUND" },
+    { "code": "CHASM", "label": "深渊裂谷", "color": "#2b2836", "layer": "UNDERGROUND" },
+    { "code": "MAGMA", "label": "岩浆", "color": "#b34a2f", "layer": "UNDERGROUND" },
+    { "code": "SUBTERRANEAN_LAKE", "label": "地下湖", "color": "#3b7186", "layer": "UNDERGROUND" },
+    { "code": "FUNGAL_GROVE", "label": "菌菇林", "color": "#6a7f52", "layer": "UNDERGROUND" },
+    { "code": "CRYSTAL_CAVE", "label": "水晶洞", "color": "#7a6ba0", "layer": "UNDERGROUND" },
+    { "code": "MINE", "label": "矿坑", "color": "#8b7b5f", "layer": "UNDERGROUND" },
+    { "code": "FROZEN_CAVE", "label": "冰洞", "color": "#a9bfc9", "layer": "UNDERGROUND" }
+  ],
+  "landforms": [
+    {
+      "code": "FOREST",
+      "label": "森林",
+      "allowedTerrains": [
+        "PLAIN"
+      ]
+    },
+    {
+      "code": "RAINFOREST",
+      "label": "雨林",
+      "allowedTerrains": [
+        "PLAIN"
+      ]
+    },
+    {
+      "code": "GRASSLAND",
+      "label": "草原",
+      "allowedTerrains": [
+        "PLAIN",
+        "HILL"
+      ]
+    },
+    {
+      "code": "WETLAND",
+      "label": "湿地",
+      "allowedTerrains": [
+        "PLAIN",
+        "SWAMP",
+        "LAKE"
+      ]
+    },
+    {
+      "code": "WOODLAND",
+      "label": "疏林",
+      "allowedTerrains": [
+        "HILL"
+      ]
+    },
+    {
+      "code": "STONE_FOREST",
+      "label": "石林",
+      "allowedTerrains": [
+        "HILL",
+        "MOUNTAIN",
+        "DESERT"
+      ]
+    },
+    {
+      "code": "SNOWCAP",
+      "label": "雪顶",
+      "allowedTerrains": [
+        "MOUNTAIN"
+      ]
+    },
+    {
+      "code": "GLACIER",
+      "label": "冰川",
+      "allowedTerrains": [
+        "MOUNTAIN",
+        "ICE"
+      ]
+    },
+    {
+      "code": "CRATER",
+      "label": "火山口",
+      "allowedTerrains": [
+        "VOLCANO"
+      ]
+    },
+    {
+      "code": "LAVA_FIELD",
+      "label": "熔岩流",
+      "allowedTerrains": [
+        "VOLCANO"
+      ]
+    },
+    {
+      "code": "ASH_FIELD",
+      "label": "火山灰原",
+      "allowedTerrains": [
+        "VOLCANO"
+      ]
+    },
+    {
+      "code": "REED",
+      "label": "芦苇荡",
+      "allowedTerrains": [
+        "SWAMP",
+        "LAKE"
+      ]
+    },
+    {
+      "code": "RAPIDS",
+      "label": "急流",
+      "allowedTerrains": [
+        "RIVER"
+      ]
+    },
+    {
+      "code": "REEF",
+      "label": "礁石",
+      "allowedTerrains": [
+        "COAST"
+      ]
+    },
+    {
+      "code": "ATOLL",
+      "label": "环礁",
+      "allowedTerrains": [
+        "COAST"
+      ]
+    },
+    { "code": "STALACTITE", "label": "钟乳石", "allowedTerrains": ["CAVERN", "TUNNEL", "FROZEN_CAVE"], "symbol": "乳", "layer": "UNDERGROUND" },
+    { "code": "STALAGMITE", "label": "石笋", "allowedTerrains": ["CAVERN", "CRYSTAL_CAVE"], "symbol": "笋", "layer": "UNDERGROUND" },
+    { "code": "LAVA_POOL", "label": "熔岩池", "allowedTerrains": ["MAGMA"], "symbol": "熔", "layer": "UNDERGROUND" },
+    { "code": "MYCELIUM", "label": "菌丝毯", "allowedTerrains": ["FUNGAL_GROVE", "CAVERN"], "symbol": "菌", "layer": "UNDERGROUND" },
+    { "code": "UNDERGROUND_RIVER", "label": "暗河", "allowedTerrains": ["SUBTERRANEAN_LAKE", "TUNNEL"], "symbol": "河", "layer": "UNDERGROUND" },
+    { "code": "CRYSTAL_CLUSTER", "label": "晶簇", "allowedTerrains": ["CRYSTAL_CAVE", "CHASM"], "symbol": "晶", "layer": "UNDERGROUND" },
+    { "code": "COLLAPSE", "label": "塌方", "allowedTerrains": ["TUNNEL", "MINE", "CAVERN"], "symbol": "塌", "layer": "UNDERGROUND" }
+  ],
+  "resources": [
+    {
+      "code": "IRON_ORE",
+      "label": "铁矿",
+      "color": "#6c7480",
+      "allowedTerrains": [
+        "HILL",
+        "MOUNTAIN",
+        "VOLCANO"
+      ]
+    },
+    {
+      "code": "COAL",
+      "label": "煤矿",
+      "color": "#4b5563",
+      "allowedTerrains": [
+        "PLAIN",
+        "HILL",
+        "MOUNTAIN"
+      ]
+    },
+    {
+      "code": "MITHRIL",
+      "label": "秘银矿",
+      "color": "#6f9bd1",
+      "allowedTerrains": [
+        "MOUNTAIN",
+        "VOLCANO"
+      ]
+    },
+    {
+      "code": "CRYSTAL",
+      "label": "水晶矿",
+      "color": "#9b7fd4",
+      "allowedTerrains": [
+        "MOUNTAIN",
+        "VOLCANO"
+      ]
+    },
+    {
+      "code": "GOLD",
+      "label": "金矿",
+      "color": "#c99022",
+      "allowedTerrains": [
+        "HILL",
+        "MOUNTAIN",
+        "RIVER"
+      ]
+    },
+    {
+      "code": "OBSIDIAN",
+      "label": "黑曜石",
+      "color": "#3c3340",
+      "allowedTerrains": [
+        "VOLCANO"
+      ]
+    },
+    {
+      "code": "SULFUR",
+      "label": "硫磺",
+      "color": "#c6a93b",
+      "allowedTerrains": [
+        "VOLCANO",
+        "DESERT"
+      ]
+    },
+    {
+      "code": "TIMBER",
+      "label": "木材",
+      "color": "#4d7f3f",
+      "allowedTerrains": [
+        "PLAIN",
+        "HILL"
+      ]
+    },
+    {
+      "code": "MANDRAKE",
+      "label": "曼陀罗草",
+      "color": "#a3559a",
+      "allowedTerrains": [
+        "PLAIN",
+        "SWAMP",
+        "HILL"
+      ]
+    },
+    {
+      "code": "HERBS",
+      "label": "草药",
+      "color": "#5da25c",
+      "allowedTerrains": [
+        "PLAIN",
+        "SWAMP",
+        "HILL"
+      ]
+    },
+    {
+      "code": "HORSE",
+      "label": "马",
+      "color": "#b07b4d",
+      "allowedTerrains": [
+        "PLAIN",
+        "HILL"
+      ]
+    },
+    {
+      "code": "FISH",
+      "label": "鱼获",
+      "color": "#2f8faf",
+      "allowedTerrains": [
+        "COAST",
+        "DEEP_SEA",
+        "TRENCH",
+        "MID_OCEAN_RIDGE",
+        "LAKE",
+        "RIVER"
+      ]
+    },
+    {
+      "code": "SALT",
+      "label": "盐",
+      "color": "#d9d2bd",
+      "allowedTerrains": [
+        "DESERT",
+        "LAKE",
+        "COAST",
+        "DEEP_SEA",
+        "TRENCH",
+        "MID_OCEAN_RIDGE"
+      ]
+    },
+    {
+      "code": "CORAL",
+      "label": "珊瑚",
+      "color": "#e2776d",
+      "allowedTerrains": [
+        "COAST",
+        "DEEP_SEA",
+        "TRENCH",
+        "MID_OCEAN_RIDGE"
+      ]
+    },
+    { "code": "GLOW_MOSS", "label": "荧光苔", "color": "#9bd45f", "allowedTerrains": ["CAVERN", "FUNGAL_GROVE", "TUNNEL"], "layer": "UNDERGROUND" },
+    { "code": "DWARF_IRON", "label": "矮人铁", "color": "#8b98a5", "allowedTerrains": ["MINE", "CAVERN", "CHASM"], "layer": "UNDERGROUND" },
+    { "code": "ABYSS_CRYSTAL", "label": "深渊晶石", "color": "#b58ad8", "allowedTerrains": ["CRYSTAL_CAVE", "CHASM"], "layer": "UNDERGROUND" }
+  ],
+  "landmarks": [
+    { "code": "RUINED_CASTLE", "label": "废弃古堡", "color": "#8a6a4f", "symbol": "堡", "allowedTerrains": ["PLAIN", "HILL", "MOUNTAIN", "DESERT", "VOLCANO"], "layer": "SURFACE", "portal": false },
+    { "code": "DRAGON_LAIR", "label": "巨龙巢穴", "color": "#b34a2f", "symbol": "龙", "allowedTerrains": ["MOUNTAIN", "VOLCANO"], "layer": "SURFACE", "portal": false },
+    { "code": "WORLD_TREE", "label": "世界之树", "color": "#3f8a5c", "symbol": "树", "allowedTerrains": ["PLAIN", "HILL", "SWAMP"], "layer": "SURFACE", "portal": false },
+    { "code": "UNDERWORLD_GATE", "label": "地下世界入口", "color": "#6d4fa3", "symbol": "入", "allowedTerrains": ["PLAIN", "HILL", "MOUNTAIN", "VOLCANO", "DESERT", "SWAMP"], "layer": "SURFACE", "portal": true },
+    { "code": "SURFACE_GATE", "label": "地表出口", "color": "#c9a24a", "symbol": "出", "allowedTerrains": ["CAVERN", "TUNNEL", "CRYSTAL_CAVE", "MINE"], "layer": "UNDERGROUND", "portal": true },
+    { "code": "ANCIENT_ALTAR", "label": "远古祭坛", "color": "#c9b26a", "symbol": "祭", "allowedTerrains": ["PLAIN", "HILL", "MOUNTAIN", "CAVERN", "CRYSTAL_CAVE", "FUNGAL_GROVE"], "layer": "BOTH", "portal": false }
+  ]
+}
