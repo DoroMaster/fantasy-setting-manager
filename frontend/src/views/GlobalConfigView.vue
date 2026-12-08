@@ -1,5 +1,5 @@
 <template>
-  <div class="app-shell">
+  <div class="app-shell config-shell">
     <header class="topbar">
       <div class="brand">
         <span class="brand-sigil">✦</span>
@@ -11,8 +11,8 @@
       <div class="topbar-meta">跨模块规则参数 · 变更需二次确认</div>
     </header>
 
-    <main class="workspace">
-      <aside class="sidebar">
+    <main class="config-workspace">
+      <aside class="config-sidebar">
         <div class="panel-head"><h2>配置分组</h2></div>
         <div class="category-list">
           <div
@@ -28,13 +28,13 @@
         </div>
       </aside>
 
-      <section class="editor">
-        <div class="editor-head">
+      <section class="config-editor">
+        <div class="config-editor-head">
           <div>
             <h2>全局配置</h2>
             <p>仅收录跨模块、影响计算结果的业务规则；枚举与目录数据仍留在各自模块</p>
           </div>
-          <div class="head-actions">
+          <div class="config-head-actions">
             <el-input v-model="search" size="small" placeholder="搜索名称或配置键" clearable style="width: 220px" />
             <el-button size="small" :loading="loading" @click="load">刷新</el-button>
           </div>
@@ -284,48 +284,381 @@ onMounted(load)
 </script>
 
 <style scoped>
-.workspace { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 18px; padding: 18px 22px; min-height: calc(100vh - 72px); }
-.sidebar, .editor { background: var(--card); border-radius: var(--border-radius-lg); padding: 16px; min-width: 0; }
-.panel-head h2, .editor-head h2 { margin: 0; font-size: 16px; font-weight: 500; }
-.editor-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
-.editor-head p { margin: 6px 0 0; font-size: 12px; color: var(--muted-foreground); }
-.head-actions { display: flex; gap: 8px; }
-.category-list { display: grid; gap: 4px; margin-top: 12px; }
-.category-item { display: flex; justify-content: space-between; padding: 9px 10px; border-radius: var(--border-radius-md); font-size: 13px; cursor: pointer; background: var(--muted); }
-.category-item.active { background: var(--status-info-surface); color: var(--status-info); }
-.category-item b { font-weight: 500; }
-.mode-banner { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--border-radius-md); background: var(--status-info-surface); margin-bottom: 14px; }
-.mode-banner.off { background: var(--status-warning-surface); }
-.mode-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--status-info); margin-top: 6px; flex: none; }
-.mode-banner.off .mode-dot { background: var(--status-warning); }
-.mode-banner strong { font-size: 13px; font-weight: 500; }
-.mode-banner p { margin: 4px 0 0; font-size: 12px; color: var(--muted-foreground); }
-.config-list { display: grid; gap: 10px; }
-.config-card { border: 0.5px solid var(--border); border-radius: var(--border-radius-md); padding: 12px 14px; cursor: pointer; background: var(--background); }
-.config-card:hover { border-color: var(--status-info); }
-.config-card.selected { border-color: var(--status-info); background: var(--status-info-surface); }
-.config-card.muted { opacity: 0.7; }
-.config-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.config-name { font-size: 14px; font-weight: 500; }
-.risk-badge, .mode-badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--status-warning-surface); color: var(--status-warning); }
-.risk-badge.high { background: var(--status-danger-surface); color: var(--status-danger); }
-.mode-badge { background: var(--muted); color: var(--muted-foreground); }
-.config-code, .config-desc, .config-value { font-size: 12px; color: var(--muted-foreground); margin-top: 6px; }
-.config-value { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.config-value code { color: var(--foreground); }
-.config-default { margin-left: auto; }
-.drawer-body { padding: 6px 4px; }
-.drawer-head { display: flex; justify-content: space-between; align-items: flex-start; }
-.drawer-head h3 { margin: 0; font-size: 15px; font-weight: 500; }
-.drawer-head p { margin: 4px 0 0; font-size: 12px; color: var(--muted-foreground); }
-.drawer-note { font-size: 12px; color: var(--muted-foreground); line-height: 1.6; margin: 14px 0; }
-.boolean-field { padding: 12px; background: var(--muted); border-radius: var(--border-radius-md); }
-.field-label { font-size: 12px; color: var(--muted-foreground); margin: 14px 0 6px; }
-.impact-box { margin-top: 16px; padding: 12px; border: 0.5px solid var(--border); border-radius: var(--border-radius-md); }
-.impact-value { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; }
-.impact-modules { font-size: 12px; }
-.impact-warning { margin-top: 10px; font-size: 12px; color: var(--status-warning); }
-.drawer-actions { display: flex; gap: 8px; margin: 18px 0; flex-wrap: wrap; }
-.history-section { border-top: 0.5px solid var(--border); padding-top: 12px; }
-.history-row { display: grid; gap: 2px; font-size: 11px; color: var(--muted-foreground); padding: 6px 0; border-bottom: 0.5px solid var(--border); }
+/* 本项目实际使用的调色板来自 styles/main.css；这里做局部映射，避免引用不存在的变量。 */
+.config-shell,
+.drawer-body {
+  --card: var(--panel);
+  --background: var(--panel-2);
+  --foreground: var(--text);
+  --muted-foreground: var(--muted);
+  --border-radius-lg: 14px;
+  --border-radius-md: 10px;
+  --status-info: var(--accent);
+  --status-info-surface: rgba(59, 130, 246, 0.14);
+  --status-warning: var(--gold);
+  --status-warning-surface: rgba(216, 180, 90, 0.14);
+  --status-danger: #e5484d;
+  --status-danger-surface: rgba(229, 72, 77, 0.14);
+}
+
+.config-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.config-workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 218px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 22px;
+  align-items: stretch;
+}
+
+.config-sidebar,
+.config-editor {
+  min-width: 0;
+  min-height: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-lg);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.config-sidebar .panel-head {
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-head h2,
+.config-editor-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.config-editor-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.config-editor-head p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.config-head-actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.category-list {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-md);
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--foreground);
+  background: var(--background);
+  transition: 0.15s;
+}
+
+.category-item:hover {
+  border-color: var(--border);
+}
+
+.category-item.active {
+  border-color: rgba(59, 130, 246, 0.45);
+  background: var(--status-info-surface);
+  color: var(--status-info);
+}
+
+.category-item b {
+  font-weight: 500;
+}
+
+.mode-banner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: var(--border-radius-md);
+  background: var(--status-info-surface);
+  margin-bottom: 14px;
+}
+
+.mode-banner.off {
+  border-color: rgba(216, 180, 90, 0.3);
+  background: var(--status-warning-surface);
+}
+
+.mode-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-info);
+  margin-top: 6px;
+  flex: none;
+}
+
+.mode-banner.off .mode-dot {
+  background: var(--status-warning);
+}
+
+.mode-banner strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.mode-banner p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.config-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 10px;
+  align-content: start;
+}
+
+.config-card {
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  background: var(--background);
+  transition: 0.15s;
+}
+
+.config-card:hover {
+  border-color: var(--status-info);
+  transform: translateY(-1px);
+}
+
+.config-card.selected {
+  border-color: var(--status-info);
+  background: var(--status-info-surface);
+}
+
+.config-card.muted {
+  opacity: 0.72;
+}
+
+.config-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.config-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.risk-badge,
+.mode-badge {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.risk-badge.medium {
+  background: var(--status-warning-surface);
+  color: var(--status-warning);
+}
+
+.risk-badge.high {
+  background: var(--status-danger-surface);
+  color: var(--status-danger);
+}
+
+.risk-badge.low,
+.mode-badge {
+  background: rgba(143, 151, 181, 0.16);
+  color: var(--muted-foreground);
+}
+
+.config-code,
+.config-desc,
+.config-value {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin-top: 6px;
+}
+
+.config-code {
+  font-family: Consolas, Monaco, monospace;
+}
+
+.config-desc {
+  line-height: 1.55;
+  min-height: 37px;
+}
+
+.config-value {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.config-value code {
+  color: var(--foreground);
+  word-break: break-all;
+}
+
+.config-default {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.drawer-body {
+  padding: 6px 4px;
+  color: var(--foreground);
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.drawer-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.drawer-head p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-family: Consolas, Monaco, monospace;
+  color: var(--muted-foreground);
+}
+
+.drawer-note {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  margin: 14px 0;
+}
+
+.boolean-field {
+  padding: 12px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-md);
+}
+
+.field-label {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin: 14px 0 6px;
+}
+
+.impact-box {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-md);
+  background: var(--background);
+}
+
+.impact-value {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.impact-value code {
+  color: var(--foreground);
+  word-break: break-all;
+}
+
+.impact-modules {
+  font-size: 12px;
+  color: var(--foreground);
+}
+
+.impact-warning {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--status-warning);
+}
+
+.drawer-actions {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.history-section {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 2px 8px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-row code {
+  color: var(--foreground);
+  word-break: break-all;
+}
+
+.history-row span:last-child {
+  grid-column: 2;
+}
+
+@media (max-width: 1100px) {
+  .config-workspace {
+    grid-template-columns: 180px minmax(0, 1fr);
+    padding: 14px;
+  }
+  .config-list {
+    grid-template-columns: 1fr;
+  }
+  .config-editor-head {
+    flex-direction: column;
+  }
+}
 </style>
